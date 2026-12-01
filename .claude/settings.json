@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/iankorer/Desktop/David Car Site/app/\\(dashboard\\)/inventory/new/**)",
+      "Read(//Users/iankorer/Desktop/David Car Site/components/**)",
+      "Read(//Users/iankorer/Desktop/David Car Site/app/\\(dashboard\\)/inventory/[id]/edit/**)",
+      "Read(//Users/iankorer/Desktop/David Car Site/app/login/**)",
+      "Read(//Users/iankorer/Desktop/David Car Site/app/**)",
+      "Read(//Users/iankorer/Desktop/David Car Site/**)"
+    ],
+    "additionalDirectories": [
+      "/Users/iankorer/Desktop/David Car Site/components",
+      "/Users/iankorer/Desktop/CODA WEBSITE (CLAUDE)"
+    ]
+  }
+}

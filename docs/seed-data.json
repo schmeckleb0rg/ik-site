@@ -1,0 +1,935 @@
+{
+  "settings": {
+    "siteName": "Ian Korer",
+    "tagline": "",
+    "engagement": [
+      {
+        "id": "education",
+        "name": "Education",
+        "color": "#4B2E5E",
+        "desc": "Formal schooling or training"
+      },
+      {
+        "id": "internship",
+        "name": "Internship",
+        "color": "#C79A9A",
+        "desc": "Short-term supervised training role"
+      },
+      {
+        "id": "freelance",
+        "name": "Freelance",
+        "color": "#5B7A3D",
+        "desc": "Independent contract project work"
+      },
+      {
+        "id": "parttime",
+        "name": "Part Time",
+        "color": "#8FCDE0",
+        "desc": "Ongoing part-time engagement"
+      },
+      {
+        "id": "fulltime",
+        "name": "Full Time",
+        "color": "#A9784F",
+        "desc": "Full-time employment"
+      }
+    ],
+    "skills": [
+      {
+        "id": "content",
+        "name": "Content Production",
+        "short": "Content",
+        "color": "#7d8a99",
+        "desc": "Producing video, photo, or written content"
+      },
+      {
+        "id": "set",
+        "name": "Set Experience",
+        "short": "Set",
+        "color": "#6f9b6a",
+        "desc": "On-set / on-location production work"
+      },
+      {
+        "id": "office",
+        "name": "Office Experience",
+        "short": "Office",
+        "color": "#e08a3c",
+        "desc": "General office and operational work"
+      },
+      {
+        "id": "script",
+        "name": "Script Development",
+        "short": "Script",
+        "color": "#7b6bc0",
+        "desc": "Writing, editing, or story development"
+      },
+      {
+        "id": "talent",
+        "name": "Talent Management / Agency",
+        "short": "Talent",
+        "color": "#d4b73f",
+        "desc": "Representing or coordinating talent"
+      },
+      {
+        "id": "brand",
+        "name": "Branding / Marketing / Consulting",
+        "short": "Brand/Mktg",
+        "color": "#d1527e",
+        "desc": "Brand strategy, marketing, or advisory work"
+      },
+      {
+        "id": "events",
+        "name": "Event Production",
+        "short": "Events",
+        "color": "#b9762f",
+        "desc": "Planning or producing live events"
+      },
+      {
+        "id": "gmc",
+        "name": "GMC (Gamified Marketing Campaigns)",
+        "short": "GMC",
+        "color": "#3fa7a0",
+        "desc": "Interactive, game-mechanic marketing campaigns"
+      },
+      {
+        "id": "ai",
+        "name": "A.I.",
+        "short": "A.I.",
+        "color": "#9757c9",
+        "desc": "AI-assisted or AI-focused work"
+      },
+      {
+        "id": "merch",
+        "name": "Merchandise",
+        "short": "Merch",
+        "color": "#8a5a3c",
+        "desc": "Physical product or merch design"
+      }
+    ],
+    "profile": {
+      "bio": "Designer and art director working across film, music, tech and live events. I like projects where the identity, the motion and the product all have to agree with each other.\n\nBased between New York and Berlin, currently building design systems and telling data stories.",
+      "interests": [
+        {
+          "name": "Film title design",
+          "note": "Opening and closing credits are where a film first speaks. I like designing them as a small film of their own."
+        },
+        {
+          "name": "Typography",
+          "note": "Type does most of the heavy lifting in my work, from titles to whole design systems."
+        },
+        {
+          "name": "Live music",
+          "note": "Gigs and festivals, and the stage, poster and screen design around them."
+        },
+        {
+          "name": "Analog photography",
+          "note": "Shooting 35mm keeps me slow, and honest about framing."
+        },
+        {
+          "name": "Cycling",
+          "note": "Long rides are where most of my ideas show up."
+        },
+        {
+          "name": "Cooking for friends",
+          "note": "Dinner for eight is the best deadline I know."
+        }
+      ],
+      "media": null
+    }
+  },
+  "entries": [
+    {
+      "id": "parsons",
+      "company": "Parsons School of Design",
+      "title": "BFA, Communication Design",
+      "role": "Student",
+      "industry": "Education",
+      "engagement": "education",
+      "startYear": 2014,
+      "endYear": 2017,
+      "ongoing": false,
+      "region": "North America",
+      "location": "New York, US",
+      "clients": [],
+      "skills": [],
+      "description": "Coursework in visual communication, typography, and interactive design.",
+      "highlights": [
+        "Thesis project on interactive wayfinding",
+        "Led the student design showcase committee"
+      ],
+      "tools": [
+        "Figma",
+        "Adobe CC"
+      ],
+      "companySite": "https://example.com/parsons",
+      "portfolioUrl": "",
+      "shape": "vertical",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693702
+    },
+    {
+      "id": "greenpoint",
+      "company": "Greenpoint Pictures",
+      "title": "Production Internship",
+      "role": "Production Intern",
+      "industry": "Film & Production",
+      "engagement": "internship",
+      "startYear": 2015,
+      "endYear": 2015,
+      "ongoing": false,
+      "region": "North America",
+      "location": "New York, US",
+      "clients": [
+        "Greenpoint Pictures"
+      ],
+      "skills": [
+        "set",
+        "office"
+      ],
+      "description": "Supported on-set production coordination for two independent features.",
+      "highlights": [
+        "Assisted on two independent shoots",
+        "Maintained call sheets and set logistics"
+      ],
+      "tools": [
+        "Scheduling software",
+        "Google Workspace"
+      ],
+      "companySite": "https://example.com/greenpoint",
+      "portfolioUrl": "",
+      "shape": "wide",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693703
+    },
+    {
+      "id": "collegehumor",
+      "company": "College Humor / IAC",
+      "title": "Junior Designer",
+      "role": "Junior Designer",
+      "industry": "Media",
+      "engagement": "fulltime",
+      "startYear": 2016,
+      "endYear": 2018,
+      "ongoing": false,
+      "region": "North America",
+      "location": "New York, US",
+      "clients": [
+        "College Humor"
+      ],
+      "skills": [
+        "content",
+        "office"
+      ],
+      "description": "Designed editorial graphics and social assets across a national media network.",
+      "highlights": [
+        "Shipped daily social graphics for the editorial team",
+        "Built a reusable template system for series branding"
+      ],
+      "tools": [
+        "Photoshop",
+        "After Effects"
+      ],
+      "companySite": "https://example.com/collegehumor",
+      "portfolioUrl": "https://example.com/portfolio/collegehumor",
+      "shape": "banner",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693704
+    },
+    {
+      "id": "aperture",
+      "company": "Aperture Studio",
+      "title": "Title Sequence, “Low Tide”",
+      "role": "Motion Designer",
+      "industry": "Film & Production",
+      "engagement": "freelance",
+      "startYear": 2018,
+      "endYear": 2018,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Los Angeles, US",
+      "clients": [
+        "Low Tide Films"
+      ],
+      "skills": [
+        "content",
+        "set"
+      ],
+      "description": "Designed the opening title sequence and end credits for an independent feature.",
+      "highlights": [
+        "Delivered the full title sequence and end credits",
+        "Worked with the editor and composer on timing"
+      ],
+      "tools": [
+        "After Effects",
+        "Cinema 4D"
+      ],
+      "companySite": "https://example.com/aperture",
+      "portfolioUrl": "https://example.com/portfolio/aperture",
+      "shape": "wide",
+      "logo": "",
+      "case": {
+        "overview": "An independent feature needed a title sequence that set the tone before the first line of dialogue. I designed and animated the opening titles and the end credits as one connected piece.",
+        "challenge": "The film’s tone shifts from quiet to unsettled, and the titles had to hint at that without spoiling it. The edit was still moving, so timing kept changing.",
+        "approach": "I built the sequence from a small set of reusable type and texture elements so retiming was cheap. I worked with the editor and composer in short review loops, locking timing to the score.",
+        "outcome": "The titles shipped with the festival cut and carried through to the final delivery. The same system produced the end credits with no extra design time.",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693705
+    },
+    {
+      "id": "northline",
+      "company": "Northline Records",
+      "title": "Album Art & Visual Identity",
+      "role": "Art Director",
+      "industry": "Music",
+      "engagement": "freelance",
+      "startYear": 2019,
+      "endYear": 2019,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Toronto, CA",
+      "clients": [
+        "Northline Records",
+        "The Radials"
+      ],
+      "skills": [
+        "brand",
+        "content"
+      ],
+      "description": "Full visual identity across three album cycles, from art direction to tour merch.",
+      "highlights": [
+        "Art directed three album rollouts",
+        "Extended the identity into tour merch and posters"
+      ],
+      "tools": [
+        "Illustrator",
+        "InDesign"
+      ],
+      "companySite": "https://example.com/northline",
+      "portfolioUrl": "https://example.com/portfolio/northline",
+      "shape": "square",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693706
+    },
+    {
+      "id": "fieldnote",
+      "company": "Fieldnote Press",
+      "title": "Quarterly Redesign",
+      "role": "Editorial Designer",
+      "industry": "Publishing",
+      "engagement": "parttime",
+      "startYear": 2019,
+      "endYear": 2020,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Chicago, US",
+      "clients": [
+        "Fieldnote Press"
+      ],
+      "skills": [
+        "script",
+        "office"
+      ],
+      "description": "Redesigned the print quarterly grid system and typographic hierarchy.",
+      "highlights": [
+        "Introduced a modular grid across four issues",
+        "Shortened layout turnaround for the editorial team"
+      ],
+      "tools": [
+        "InDesign",
+        "Figma"
+      ],
+      "companySite": "https://example.com/fieldnote",
+      "portfolioUrl": "",
+      "shape": "vertical",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693707
+    },
+    {
+      "id": "meridian",
+      "company": "Meridian Software",
+      "title": "Onboarding Redesign",
+      "role": "Product Designer",
+      "industry": "Technology",
+      "engagement": "fulltime",
+      "startYear": 2020,
+      "endYear": 2022,
+      "ongoing": false,
+      "region": "Europe",
+      "location": "Berlin, DE",
+      "clients": [
+        "Meridian Software"
+      ],
+      "skills": [
+        "office"
+      ],
+      "description": "Led design on a full onboarding rebuild that measurably cut signup drop-off.",
+      "highlights": [
+        "Rebuilt the onboarding flow end to end",
+        "Ran usability testing across every onboarding step"
+      ],
+      "tools": [
+        "Figma",
+        "User testing"
+      ],
+      "companySite": "https://example.com/meridian",
+      "portfolioUrl": "https://example.com/portfolio/meridian",
+      "shape": "square",
+      "logo": "",
+      "case": {
+        "overview": "New users were leaving before they reached the product’s first useful moment. I led the redesign of the whole onboarding flow, from the first screen to the first completed task.",
+        "challenge": "Signup asked for too much too early, and there was no clear picture of where people got stuck.",
+        "approach": "I mapped the existing flow, ran short usability sessions at every step, and rebuilt it around one early win. Each change shipped behind a test so we could see what moved.",
+        "outcome": "Drop-off during signup fell measurably, and the new flow became the template for later feature onboarding.",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693708
+    },
+    {
+      "id": "houseof",
+      "company": "House of Arlo",
+      "title": "Seasonal Lookbook & Site",
+      "role": "Visual Designer",
+      "industry": "Fashion",
+      "engagement": "freelance",
+      "startYear": 2020,
+      "endYear": 2020,
+      "ongoing": false,
+      "region": "Europe",
+      "location": "Paris, FR",
+      "clients": [
+        "House of Arlo"
+      ],
+      "skills": [
+        "brand",
+        "merch"
+      ],
+      "description": "Lookbook art direction and a small e-commerce build for a seasonal drop.",
+      "highlights": [
+        "Directed the lookbook shoot and layout",
+        "Launched a small shop site for the drop"
+      ],
+      "tools": [
+        "Photoshop",
+        "Shopify"
+      ],
+      "companySite": "https://example.com/houseof",
+      "portfolioUrl": "https://example.com/portfolio/houseof",
+      "shape": "wide",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693709
+    },
+    {
+      "id": "thresh",
+      "company": "Threshold Athletics",
+      "title": "Kit & Matchday Graphics",
+      "role": "Brand Designer",
+      "industry": "Sports",
+      "engagement": "freelance",
+      "startYear": 2021,
+      "endYear": 2021,
+      "ongoing": false,
+      "region": "Europe",
+      "location": "Manchester, UK",
+      "clients": [
+        "Threshold Athletics"
+      ],
+      "skills": [
+        "events",
+        "merch",
+        "brand"
+      ],
+      "description": "Matchday motion graphics package and kit design for a lower-league club.",
+      "highlights": [
+        "Designed home and away kit graphics",
+        "Produced the matchday motion package"
+      ],
+      "tools": [
+        "Illustrator",
+        "After Effects"
+      ],
+      "companySite": "https://example.com/thresh",
+      "portfolioUrl": "",
+      "shape": "banner",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693710
+    },
+    {
+      "id": "ridgeline",
+      "company": "Ridgeline Studio",
+      "title": "Practice Site Rebuild",
+      "role": "Product Designer",
+      "industry": "Architecture",
+      "engagement": "parttime",
+      "startYear": 2021,
+      "endYear": 2022,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Portland, US",
+      "clients": [
+        "Ridgeline Studio"
+      ],
+      "skills": [
+        "office"
+      ],
+      "description": "Rebrand and site rebuild for a five-person architecture practice.",
+      "highlights": [
+        "Rebuilt the site around project case studies",
+        "Unified the brand system across print and web"
+      ],
+      "tools": [
+        "Figma",
+        "Webflow"
+      ],
+      "companySite": "https://example.com/ridgeline",
+      "portfolioUrl": "https://example.com/portfolio/ridgeline",
+      "shape": "vertical",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693711
+    },
+    {
+      "id": "saltloaf",
+      "company": "Salt & Loaf",
+      "title": "Packaging System",
+      "role": "Brand Designer",
+      "industry": "Food & Beverage",
+      "engagement": "freelance",
+      "startYear": 2022,
+      "endYear": 2022,
+      "ongoing": false,
+      "region": "Europe",
+      "location": "Copenhagen, DK",
+      "clients": [
+        "Salt & Loaf"
+      ],
+      "skills": [
+        "merch",
+        "brand"
+      ],
+      "description": "Modular packaging system for a small-batch bakery wholesale line.",
+      "highlights": [
+        "Created a modular packaging system",
+        "Supported the wholesale rollout"
+      ],
+      "tools": [
+        "Illustrator",
+        "Dieline templates"
+      ],
+      "companySite": "https://example.com/saltloaf",
+      "portfolioUrl": "https://example.com/portfolio/saltloaf",
+      "shape": "square",
+      "logo": "",
+      "case": {
+        "overview": "A small-batch bakery was moving into wholesale and needed packaging that could stretch across breads, pastries and gift boxes without feeling like three brands.",
+        "challenge": "Every product had a different shape and shelf life, and the printer had tight minimums.",
+        "approach": "I designed a modular label and colour system with a few fixed elements and a flexible product band. One master template covered every format, and the printer got a single set of dielines.",
+        "outcome": "The wholesale line launched on time with a consistent look across every format, and new products can be added by editing one band.",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693712
+    },
+    {
+      "id": "openroom",
+      "company": "Open Room Collective",
+      "title": "Annual Report Redesign",
+      "role": "Editorial Designer",
+      "industry": "Nonprofit",
+      "engagement": "freelance",
+      "startYear": 2022,
+      "endYear": 2022,
+      "ongoing": false,
+      "region": "Africa",
+      "location": "Nairobi, KE",
+      "clients": [
+        "Open Room Collective"
+      ],
+      "skills": [
+        "script",
+        "office"
+      ],
+      "description": "Redesigned the annual report to make impact data easier to scan.",
+      "highlights": [
+        "Redesigned the impact data spreads",
+        "Tightened the report without losing content"
+      ],
+      "tools": [
+        "InDesign",
+        "Datawrapper"
+      ],
+      "companySite": "https://example.com/openroom",
+      "portfolioUrl": "",
+      "shape": "wide",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693713
+    },
+    {
+      "id": "cascade",
+      "company": "Cascade Labs",
+      "title": "Design System v2",
+      "role": "Product Designer",
+      "industry": "Technology",
+      "engagement": "fulltime",
+      "startYear": 2023,
+      "endYear": 2025,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Austin, US",
+      "clients": [
+        "Cascade Labs"
+      ],
+      "skills": [
+        "office",
+        "ai"
+      ],
+      "description": "Rebuilt the component library and design tokens used across four product teams.",
+      "highlights": [
+        "Rebuilt the component library and tokens",
+        "Introduced an AI-assisted documentation workflow"
+      ],
+      "tools": [
+        "Figma",
+        "Storybook"
+      ],
+      "companySite": "https://example.com/cascade",
+      "portfolioUrl": "https://example.com/portfolio/cascade",
+      "shape": "square",
+      "logo": "",
+      "case": {
+        "overview": "Four product teams were shipping from four slightly different component libraries. I led the second version of the design system, rebuilding the components and the tokens underneath them.",
+        "challenge": "Teams had already forked their own components, so a rewrite had to be easier to adopt than to ignore.",
+        "approach": "I started with the tokens, then migrated components in order of reuse. Documentation was generated with AI assistance and reviewed by hand, which kept it current as components changed.",
+        "outcome": "All four teams moved to the shared library, and the documentation stayed in step with the components.",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693714
+    },
+    {
+      "id": "kanso",
+      "company": "Kanso Design Studio",
+      "title": "Mobile App Redesign",
+      "role": "UX Designer",
+      "industry": "Technology",
+      "engagement": "freelance",
+      "startYear": 2023,
+      "endYear": 2023,
+      "ongoing": false,
+      "region": "Asia",
+      "location": "Tokyo, JP",
+      "clients": [
+        "Kanso Design Studio"
+      ],
+      "skills": [
+        "office",
+        "ai"
+      ],
+      "description": "Redesigned the primary mobile app flow for a Tokyo-based logistics platform.",
+      "highlights": [
+        "Redesigned the core driver flow",
+        "Prototyped predictive ETA concepts"
+      ],
+      "tools": [
+        "Figma",
+        "Prototyping"
+      ],
+      "companySite": "https://example.com/kanso",
+      "portfolioUrl": "https://example.com/portfolio/kanso",
+      "shape": "square",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693715
+    },
+    {
+      "id": "wavelength",
+      "company": "Wavelength Music Co.",
+      "title": "Streaming Platform Visuals",
+      "role": "Art Director",
+      "industry": "Music",
+      "engagement": "freelance",
+      "startYear": 2024,
+      "endYear": 2024,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Nashville, US",
+      "clients": [
+        "Wavelength Music Co."
+      ],
+      "skills": [
+        "brand",
+        "content"
+      ],
+      "description": "Art direction for a streaming app’s editorial playlists and campaign visuals.",
+      "highlights": [
+        "Directed editorial playlist visuals",
+        "Built the campaign asset kit for launch"
+      ],
+      "tools": [
+        "Figma",
+        "After Effects"
+      ],
+      "companySite": "https://example.com/wavelength",
+      "portfolioUrl": "https://example.com/portfolio/wavelength",
+      "shape": "banner",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693716
+    },
+    {
+      "id": "nimbus",
+      "company": "Nimbus Analytics",
+      "title": "Data Story Explainer",
+      "role": "Motion Designer",
+      "industry": "Technology",
+      "engagement": "freelance",
+      "startYear": 2025,
+      "endYear": 2025,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Seattle, US",
+      "clients": [
+        "Nimbus Analytics"
+      ],
+      "skills": [
+        "content",
+        "ai"
+      ],
+      "description": "Motion design for an explainer series translating dense analytics into plain language.",
+      "highlights": [
+        "Produced a multi-part explainer series",
+        "Used AI-assisted tools for storyboarding"
+      ],
+      "tools": [
+        "After Effects",
+        "AI storyboarding tools"
+      ],
+      "companySite": "https://example.com/nimbus",
+      "portfolioUrl": "https://example.com/portfolio/nimbus",
+      "shape": "wide",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693717
+    },
+    {
+      "id": "vantage-talent",
+      "company": "Vantage Talent Group",
+      "title": "Talent Coordination Support",
+      "role": "Talent Coordinator",
+      "industry": "Talent & Entertainment",
+      "engagement": "parttime",
+      "startYear": 2017,
+      "endYear": 2018,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Los Angeles, US",
+      "clients": [
+        "Vantage Talent Group"
+      ],
+      "skills": [
+        "talent",
+        "office"
+      ],
+      "description": "Coordinated scheduling and materials prep for a boutique talent roster.",
+      "highlights": [
+        "Coordinated scheduling across the roster",
+        "Prepared pitch materials for meetings"
+      ],
+      "tools": [
+        "Spreadsheets",
+        "CRM"
+      ],
+      "companySite": "https://example.com/vantage-talent",
+      "portfolioUrl": "",
+      "shape": "square",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693718
+    },
+    {
+      "id": "lumen-play",
+      "company": "Lumen Play Co.",
+      "title": "Gamified Loyalty Campaign",
+      "role": "Campaign Designer",
+      "industry": "Marketing",
+      "engagement": "freelance",
+      "startYear": 2023,
+      "endYear": 2023,
+      "ongoing": false,
+      "region": "North America",
+      "location": "Chicago, US",
+      "clients": [
+        "Lumen Play Co."
+      ],
+      "skills": [
+        "gmc",
+        "brand"
+      ],
+      "description": "Designed a gamified loyalty campaign with in-app rewards and leaderboard mechanics.",
+      "highlights": [
+        "Designed the reward and leaderboard mechanics",
+        "Piloted the campaign with an early user group"
+      ],
+      "tools": [
+        "Figma",
+        "Prototyping"
+      ],
+      "companySite": "https://example.com/lumen-play",
+      "portfolioUrl": "https://example.com/portfolio/lumen-play",
+      "shape": "wide",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693719
+    },
+    {
+      "id": "fringeline",
+      "company": "Fringeline Festival",
+      "title": "Festival Production Design",
+      "role": "Production Designer",
+      "industry": "Events",
+      "engagement": "freelance",
+      "startYear": 2024,
+      "endYear": 2024,
+      "ongoing": false,
+      "region": "Europe",
+      "location": "Berlin, DE",
+      "clients": [
+        "Fringeline Festival"
+      ],
+      "skills": [
+        "events",
+        "set"
+      ],
+      "description": "Designed stage and signage systems for a three-day independent music festival.",
+      "highlights": [
+        "Designed the stage and signage system",
+        "Coordinated install crews over three days"
+      ],
+      "tools": [
+        "Vectorworks",
+        "Illustrator"
+      ],
+      "companySite": "https://example.com/fringeline",
+      "portfolioUrl": "",
+      "shape": "banner",
+      "logo": "",
+      "case": {
+        "overview": "",
+        "challenge": "",
+        "approach": "",
+        "outcome": "",
+        "hero": "",
+        "gallery": []
+      },
+      "updatedAt": 1795814693720
+    }
+  ]
+}
