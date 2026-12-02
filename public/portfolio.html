@@ -172,7 +172,7 @@
   .row-sep{ stroke:#ececE6; stroke-width:1; }
   .yaxis-label{ font-family:var(--font-ui); font-size:9.5px; fill:var(--muted); }
   .xhair{ fill:rgba(43,89,89,.09); pointer-events:none; }
-  .gantt-row{ cursor:pointer; outline:none; transition:opacity .15s ease; }
+  .gantt-row{ cursor:pointer; outline:none; transition:opacity .15s ease; contain:layout style; }
   .gantt-row .row-bg{ fill:transparent; stroke:transparent; }
   .gantt-row:hover .row-bg{ fill:rgba(43,89,89,.06); }
   .gantt-row.is-featured .row-bg{ fill:rgba(43,89,89,.10); stroke:var(--accent); stroke-width:1.2; }
@@ -231,7 +231,7 @@
   .feat-top{ display:flex; gap:10px; align-items:center; margin-bottom:8px; }
   .frame-logo{ background:#faf9f6; border:1px solid var(--line); border-radius:6px; display:flex; align-items:center; justify-content:center; flex:0 0 auto; overflow:hidden; position:relative; }
   .frame-logo svg{ width:76%; height:76%; object-fit:contain; }
-  .frame-logo img{ width:100%; height:100%; object-fit:contain; }
+  .frame-logo img{ width:100%; height:100%; object-fit:contain; background:#faf9f6; }
   .feat-frame{ width:42px; height:42px; border-radius:5px; }
   .feat-name{ margin:4px 0 0; font-weight:500; font-size:21px; line-height:1.1; }
   .badge{ display:inline-flex; align-items:center; gap:6px; padding:2px 8px; border-radius:999px; font-family:var(--font-ui); font-size:10.5px; font-weight:500; background:var(--cs); border:1px solid var(--cl); }
@@ -259,7 +259,7 @@
   .gantt-row.pulse .row-bg{ animation:rowPulse 2.2s ease-out; }
   .wk-grid{ position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; padding:10px 16px 14px; overflow:auto; flex:0 1 auto; margin-top:auto; min-height:0; align-content:start; }
   .logo-tile{ background:none; border:none; padding:0; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; transition:opacity .15s ease; }
-  .logo-tile .frame-logo{ width:100%; aspect-ratio:1/1; transition:border-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; position:relative; will-change:transform; contain:layout style paint; }
+  .logo-tile .frame-logo{ width:100%; aspect-ratio:1/1; transition:border-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; position:relative; will-change:transform; }
   /* Dock mode: horizontal scroll strip */
   body.viewing-work .wk-grid{ display:flex; gap:2px; padding:2px 10px 6px; overflow-x:auto; overflow-y:hidden; flex:0 0 auto; scroll-snap-type:x proximity; overscroll-behavior-x:contain; align-content:normal; }
   body.viewing-work .logo-tile{ flex:0 0 auto; padding:8px 5px; scroll-snap-align:center; }
@@ -1239,9 +1239,9 @@ function logoHTML(e, shape){
   const sh=shape||e.shape||'square';
   const ls=e.logoStyles&&e.logoStyles[sh];
   if(ls&&(ls.scale!==1||ls.x!==50||ls.y!==50)){
-    const w=ls.scale*76; return `<img src="${esc(e.logo)}" alt="${esc(e.company)} logo" style="position:absolute;width:${w}%;height:${w}%;object-fit:contain;left:${ls.x}%;top:${ls.y}%;transform:translate(-50%,-50%)">`;
+    const w=ls.scale*76; return `<img src="${esc(e.logo)}" alt="${esc(e.company)} logo" decoding="async" style="position:absolute;width:${w}%;height:${w}%;object-fit:contain;left:${ls.x}%;top:${ls.y}%;transform:translate(-50%,-50%)">`;
   }
-  return `<img src="${esc(e.logo)}" alt="${esc(e.company)} logo">`;
+  return `<img src="${esc(e.logo)}" alt="${esc(e.company)} logo" decoding="async">`;
 }
 /* 3D Globe — rendered with globe.gl, pulsing rings at entry locations */
 let globeInstance=null, globeLand=null, globeReady=false, pendingGlobeCase=null;
