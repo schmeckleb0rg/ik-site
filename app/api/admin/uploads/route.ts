@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { requireAdmin } from "@/lib/admin-auth";
 import { createServiceClient } from "@/lib/supabase-server";
+import sharp from "sharp";
 
 const ALLOWED_TYPES = [
   "image/jpeg",
@@ -48,16 +49,25 @@ export async function POST(req: NextRequest) {
       "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif",
       "image/svg+xml": "svg", "image/gif": "gif", "video/mp4": "mp4", "video/webm": "webm",
     };
-    const ext = MIME_EXT[file.type] || file.name.split(".").pop() || "bin";
+    // Convert GIFs to animated WebP for proper transparency support
+    let finalType = file.type;
+    let buffer = Buffer.from(await file.arrayBuffer());
+    if (file.type === "image/gif") {
+      buffer = await sharp(buffer, { animated: true })
+        .webp({ quality: 90 })
+        .toBuffer();
+      finalType = "image/webp";
+    }
+
+    const ext = MIME_EXT[finalType] || file.name.split(".").pop() || "bin";
     const safeName = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
 
     const supabase = createServiceClient();
-    const buffer = Buffer.from(await file.arrayBuffer());
 
     let { error } = await supabase.storage
       .from("portfolio-uploads")
       .upload(safeName, buffer, {
-        contentType: file.type,
+        contentType: finalType,
         upsert: false,
       });
 
@@ -67,7 +77,7 @@ export async function POST(req: NextRequest) {
       const retry = await supabase.storage
         .from("portfolio-uploads")
         .upload(safeName, buffer, {
-          contentType: file.type,
+          contentType: finalType,
           upsert: false,
         });
       error = retry.error;
