@@ -16,7 +16,7 @@
     --accent:#2b5959; --accent-soft:#e8efed; --warn:#8a5a00;
     --font-display:'EB Garamond', Georgia, serif;
     --font-ui:'Inter', system-ui, sans-serif;
-    --dock-h:136px;
+    --dock-h:auto;
   }
   html{ height:100%; scroll-padding-top:env(safe-area-inset-top,0px); -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   *,*::before,*::after{ box-sizing:border-box; }
@@ -202,18 +202,36 @@
   .nm-short{ display:none; }
 
   /* ---------- The Work (bottom dock always) ---------- */
-  .work{ position:relative; top:auto; flex:0 0 auto; height:auto; max-height:none; display:flex; flex-direction:column; background:#fff; border:1.5px solid #222; border-width:1.5px 0 0; min-height:0; box-shadow:0 -6px 18px rgba(0,0,0,.08); z-index:20; transition:height .34s cubic-bezier(.2,.8,.2,1); }
-  .wk-head{ display:none; align-items:center; gap:8px; padding:14px 16px 8px; flex:0 0 auto; touch-action:none; }
-  .wk-head h2{ margin:0; font-weight:500; font-size:26px; flex:1; }
+  .work{ position:relative; top:auto; flex:0 0 auto; height:auto; max-height:none; display:flex; flex-direction:column; background:rgba(255,255,255,.94); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:none; border-top:1px solid rgba(0,0,0,.1); min-height:0; box-shadow:0 -4px 24px rgba(0,0,0,.10), 0 -1px 6px rgba(0,0,0,.04); z-index:20; transition:height .38s cubic-bezier(.22,.68,.36,1); border-radius:16px 16px 0 0; }
+  .wk-pill{ width:40px; height:4px; border-radius:2px; background:#c8c8c0; margin:8px auto 2px; flex:0 0 auto; cursor:grab; touch-action:none; }
+  .wk-pill:active{ cursor:grabbing; background:#aaa; }
+  .wk-head{ display:none; align-items:center; gap:8px; padding:6px 16px 6px; flex:0 0 auto; touch-action:none; }
+  .wk-head h2{ margin:0; font-weight:500; font-size:22px; flex:1; }
   .wk-head span{ font-size:11.5px; color:var(--muted); }
   .wk-min, .wk-close{ display:none; font:500 12px var(--font-ui); padding:6px 11px; border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; color:var(--ink); white-space:nowrap; }
   .wk-min:hover, .wk-close:hover{ border-color:#b8b8b0; background:var(--page); }
   body.viewing-work .wk-close{ display:inline-block; }
-  .wk-compact{ display:flex; align-items:center; gap:10px; padding:6px 12px 0; min-height:44px; }
-  .fc-text{ flex:1; min-width:0; display:flex; flex-direction:column; }
-  .fc-text b{ font-family:var(--font-display); font-weight:500; font-size:16px; line-height:1.15; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .fc-text span{ font-family:var(--font-ui); font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .fc-toggle{ border:1px solid var(--line); background:#fff; width:36px; height:36px; border-radius:8px; cursor:pointer; font-size:12px; flex:0 0 auto; }
+  /* Compact info row (collapsed dock) */
+  .wk-compact{ display:flex; align-items:center; gap:10px; padding:4px 14px 2px; min-height:40px; }
+  .fc-text{ flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; }
+  .fc-text b{ font-family:var(--font-display); font-weight:600; font-size:15px; line-height:1.2; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--ink); }
+  .fc-text span{ font-family:var(--font-ui); font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .fc-dot{ width:8px; height:8px; border-radius:50%; flex:0 0 auto; }
+  .fc-logo{ width:30px; height:30px; border-radius:5px; }
+  .fc-toggle{ border:1px solid var(--line); background:#fff; width:34px; height:34px; border-radius:8px; cursor:pointer; font-size:11px; flex:0 0 auto; transition:background .15s ease, transform .15s ease; }
+  .fc-toggle:hover{ background:var(--page); }
+  /* Summary card (half-expanded state) */
+  .wk-summary{ display:none; padding:0 14px 10px; flex:0 0 auto; overflow:hidden; }
+  .wk-summary-inner{ background:#fff; border-radius:10px; border:1px solid var(--divider); border-left:3px solid var(--summary-accent, var(--accent)); padding:12px 14px; animation:featIn .26s cubic-bezier(.2,.8,.2,1); }
+  .wk-summary .sum-top{ display:flex; gap:10px; align-items:center; margin-bottom:6px; }
+  .wk-summary .sum-logo{ width:44px; height:44px; border-radius:8px; }
+  .wk-summary .sum-info{ flex:1; min-width:0; }
+  .wk-summary .sum-company{ font-family:var(--font-display); font-weight:600; font-size:17px; line-height:1.15; margin:0; }
+  .wk-summary .sum-role{ font-family:var(--font-ui); font-size:12.5px; font-weight:500; color:#444; margin:2px 0 0; }
+  .wk-summary .sum-meta{ display:flex; flex-wrap:wrap; gap:4px 10px; align-items:center; margin-bottom:8px; font-family:var(--font-ui); font-size:11.5px; color:var(--muted); }
+  .wk-summary .sum-skills{ display:flex; flex-wrap:nowrap; gap:5px; overflow-x:auto; scrollbar-width:none; margin-bottom:8px; padding-bottom:2px; }
+  .wk-summary .sum-skills::-webkit-scrollbar{ display:none; }
+  .wk-summary .sum-actions{ display:flex; gap:6px; }
   .wk-featured{ display:none; padding:2px 16px 14px; border-bottom:1px solid var(--divider); flex:0 0 auto; max-height:56%; overflow:auto; contain:layout style; }
   /* Case study view: cosmetic tweaks only (layout is already dock) */
   body.viewing-work .wk-compact .fc-logo{ width:26px; height:26px; border-radius:4px; }
@@ -245,26 +263,38 @@
   .btn.solid{ background:var(--accent); color:#fff; }
   .btn.solid:hover{ background:#1f4444; }
   .btn.quiet{ border-color:var(--line); color:var(--muted); }
-  .fc-close{ border:1px solid var(--line); background:#fff; padding:0 12px; height:36px; border-radius:8px; cursor:pointer; font:500 12px var(--font-ui); flex:0 0 auto; }
+  .fc-close{ border:1px solid var(--line); background:#fff; padding:0 12px; height:34px; border-radius:8px; cursor:pointer; font:500 12px var(--font-ui); flex:0 0 auto; }
+  .fc-close:hover{ background:var(--page); border-color:#b8b8b0; }
   @keyframes rowPulse{ 0%{ fill:rgba(43,89,89,.42); } 100%{ fill:rgba(43,89,89,.10); } }
   .gantt-row.pulse .row-bg{ animation:rowPulse 2.2s ease-out; }
-  .wk-grid{ position:relative; display:flex; gap:2px; padding:2px 10px 6px; overflow-x:auto; overflow-y:visible; flex:0 0 auto; scroll-snap-type:x proximity; overscroll-behavior-x:contain; align-content:normal; }
-  .logo-tile{ background:none; border:none; padding:8px 5px; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; transition:opacity .15s ease; flex:0 0 auto; scroll-snap-align:center; }
-  .logo-tile .frame-logo{ width:44px; height:44px; border-radius:6px; transition:border-color .2s ease, box-shadow .2s ease; position:relative; }
+  .wk-grid{ position:relative; display:flex; gap:4px; padding:4px 14px 8px; overflow-x:auto; overflow-y:visible; flex:0 0 auto; scroll-snap-type:x proximity; overscroll-behavior-x:contain; align-content:normal; scrollbar-width:none; }
+  .wk-grid::-webkit-scrollbar{ display:none; }
+  /* Scroll fade masks */
+  .wk-grid.has-scroll-right{ -webkit-mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent); mask-image:linear-gradient(to right,#000 calc(100% - 40px),transparent); }
+  .wk-grid.has-scroll-left{ -webkit-mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent); mask-image:linear-gradient(to left,#000 calc(100% - 40px),transparent); }
+  .wk-grid.has-scroll-left.has-scroll-right{ -webkit-mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent); mask-image:linear-gradient(to right,transparent,#000 40px,#000 calc(100% - 40px),transparent); }
+  .logo-tile{ background:none; border:none; padding:6px 4px; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; transition:opacity .15s ease, transform .15s ease; flex:0 0 auto; scroll-snap-align:center; }
+  .logo-tile .frame-logo{ width:48px; height:48px; border-radius:8px; transition:border-color .2s ease, box-shadow .2s ease, transform .2s ease; position:relative; }
   /* Dock mode overrides for case study view */
-  body.viewing-work .logo-tile .frame-logo{ width:36px; height:36px; border-radius:5px; }
-  .logo-tile:hover .frame-logo{ border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
-  .logo-tile.is-featured .frame-logo{ border-color:var(--accent); box-shadow:0 0 0 2px var(--accent); }
-  /* Expanded state (always dock, so these apply globally) */
-  .work.expanded{ max-height:min(46vh,400px); max-height:min(46dvh,400px); }
+  body.viewing-work .logo-tile .frame-logo{ width:40px; height:40px; border-radius:7px; }
+  .logo-tile:hover .frame-logo{ border-color:var(--accent); box-shadow:0 0 0 2.5px var(--accent); transform:scale(1.06); }
+  .logo-tile.is-featured .frame-logo{ border-color:var(--accent); box-shadow:0 0 0 2.5px var(--accent); transform:scale(1.06); }
+  /* Half-expanded state */
+  .work.half .wk-summary{ display:block; }
+  .work.half .wk-compact{ display:none; }
+  .work.half .wk-head{ display:flex; }
+  .work.half .wk-min{ display:inline-block; }
+  /* Full-expanded state */
+  .work.expanded{ max-height:min(50vh,440px); max-height:min(50dvh,440px); }
   .work.tray-anim .wk-grid{ overflow:hidden; }
   .work.expanded .wk-head{ display:flex; }
   .work.expanded .wk-min{ display:inline-block; }
   .work.expanded .wk-compact{ display:none; }
+  .work.expanded .wk-summary{ display:none; }
   .work.expanded .wk-featured{ display:block; }
-  .work.expanded .wk-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(52px,1fr)); gap:10px; overflow:auto; flex:0 1 auto; margin-top:auto; padding:8px 14px 14px; align-content:start; scroll-snap-type:none; }
+  .work.expanded .wk-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(56px,1fr)); gap:10px; overflow:auto; flex:0 1 auto; margin-top:auto; padding:8px 14px 14px; align-content:start; scroll-snap-type:none; }
   .work.expanded .logo-tile{ padding:0; }
-  .work.expanded .logo-tile .frame-logo{ width:100%; height:auto; aspect-ratio:1/1; }
+  .work.expanded .logo-tile .frame-logo{ width:100%; height:auto; aspect-ratio:1/1; transform:none; }
   .wk-grid.skill-focus .logo-tile:not(.skill-hit){ opacity:.3; }
   .grid-empty{ color:var(--muted); font-family:var(--font-ui); font-size:13px; padding:8px 0; }
 
@@ -351,9 +381,10 @@
     .loading{ flex:1 1 auto; }
     .main{ padding:14px max(14px,env(safe-area-inset-right)) 28px max(14px,env(safe-area-inset-left)); }
     #toast{ bottom:calc(110px + env(safe-area-inset-bottom,0px)); }
-    .wk-compact .fc-logo{ width:26px; height:26px; border-radius:4px; }
-    .logo-tile .frame-logo{ width:36px; height:36px; border-radius:5px; }
-    .work.expanded .wk-grid{ grid-template-columns:repeat(auto-fill,minmax(48px,1fr)); }
+    .wk-compact .fc-logo{ width:28px; height:28px; border-radius:5px; }
+    .logo-tile .frame-logo{ width:42px; height:42px; border-radius:7px; }
+    .work.expanded .wk-grid{ grid-template-columns:repeat(auto-fill,minmax(50px,1fr)); }
+    .wk-summary .sum-logo{ width:40px; height:40px; }
   }
 
   /* ============ touch ============ */
@@ -407,7 +438,11 @@
     .cum-legend{ grid-template-columns:1fr 1fr; gap:0 8px; }
     .cum-legend-item{ font-size:13.5px; padding:4px 4px; }
     .cum-since{ display:none; }
-    .logo-tile .frame-logo{ width:28px; height:28px; border-radius:4px; }
+    .logo-tile .frame-logo{ width:40px; height:40px; border-radius:7px; }
+    .wk-summary .sum-logo{ width:36px; height:36px; border-radius:7px; }
+    .wk-summary .sum-company{ font-size:15px; }
+    .wk-summary .sum-role{ font-size:11.5px; }
+    .wk-summary-inner{ padding:10px 12px; }
     .nm-full{ display:none; } .nm-short{ display:inline; }
     .cum-total{ font-size:11px; min-width:0; }
     .cum-note{ font-size:11.5px; }
@@ -512,8 +547,10 @@
     </main>
 
     <aside class="work" id="work" aria-label="The Work">
+      <div class="wk-pill" id="wk-pill" aria-hidden="true"></div>
       <div class="wk-head"><h2>The Work</h2><span class="ui" id="wp-count"></span><button class="wk-min" id="wk-min" type="button" aria-label="Minimize The Work">Minimize</button><button class="wk-close" id="wk-close" type="button" aria-label="Back to the main page">Home</button></div>
       <div class="wk-compact" id="wk-compact"></div>
+      <div class="wk-summary" id="wk-summary"></div>
       <div class="wk-featured" id="wp-featured"></div>
       <div class="wk-grid" id="wp-grid"></div>
     </aside>
@@ -585,7 +622,7 @@ let ENG=new Map(), SKILL=new Map(), ENTRIES=[];
 let MIN=NOW_YEAR-4, MAX=NOW_YEAR, N=5;
 let viewStart=MIN, viewEnd=MAX, viewAll=true;
 let shown=[], lastSeries=[], cumGeom=null, xhairs=[];
-let featuredId=null, workExpanded=false, filtersOpen=false;
+let featuredId=null, workExpanded='collapsed', filtersOpen=false; /* workExpanded: 'collapsed'|'half'|'full' */
 let hoverYear=null, pinnedYear=null, lastRoYear='__', hoverSkill=null, currentView='home', currentCaseId=null;
 const filters = { industry:'', role:'', engagement:'', client:'', region:'', skill:'', q:'' };
 const Store = { ready:false };
@@ -778,22 +815,48 @@ function syncScrim(){
   $('#sheet-scrim').classList.toggle('show',on); document.body.classList.toggle('sheet-open',on);
 }
 function setFilters(v){ filtersOpen=!!v; document.body.classList.toggle('filters-open',filtersOpen); $('#filters-btn').setAttribute('aria-expanded',filtersOpen?'true':'false'); syncScrim(); }
-/* The expanded bar is exactly as tall as its content (header + rows of logos), capped at about 46% of the screen.
-   Heights are set in pixels so the change can animate, both on open/close and when filters change how many logos show. */
+/* Three-state tray: 'collapsed' | 'half' | 'full'
+   Heights are set in pixels so the change can animate. */
 let trayT=null;
-function trayTarget(){
-  const head=$('.wk-head').offsetHeight, grid=$('#wp-grid'); const cap=Math.min(innerHeight*0.46,400);
-  return Math.round(Math.min(head+grid.scrollHeight,cap));
+function trayTarget(state){
+  state=state||workExpanded;
+  const pill=$('#wk-pill').offsetHeight||14;
+  if(state==='half'){
+    const head=$('.wk-head').offsetHeight||0, summary=$('#wk-summary'), grid=$('#wp-grid');
+    /* Show summary card + logo strip */
+    const sumH=summary.scrollHeight||0;
+    const cap=Math.min(innerHeight*0.40,360);
+    return Math.round(Math.min(pill+head+sumH+grid.scrollHeight+8,cap));
+  }
+  if(state==='full'){
+    const head=$('.wk-head').offsetHeight||0, grid=$('#wp-grid');
+    const cap=Math.min(innerHeight*0.50,440);
+    return Math.round(Math.min(head+pill+grid.scrollHeight+16,cap));
+  }
+  return 0; /* collapsed: auto height */
 }
-function trayAnimating(){ const w=$('#work'); w.classList.add('tray-anim'); clearTimeout(trayT); trayT=setTimeout(()=>{ w.classList.remove('tray-anim'); if(!workExpanded) w.style.height=''; },400); }
-function fitTray(){ if(!workExpanded) return; trayAnimating(); $('#work').style.height=trayTarget()+'px'; }
+function trayAnimating(){ const w=$('#work'); w.classList.add('tray-anim'); clearTimeout(trayT); trayT=setTimeout(()=>{ w.classList.remove('tray-anim'); if(workExpanded==='collapsed') w.style.height=''; },400); }
+function fitTray(){ if(workExpanded==='collapsed') return; trayAnimating(); $('#work').style.height=trayTarget()+'px'; }
 function setWorkExpanded(v){
-  v=!!v&&isDock(); const w=$('#work');
-  if(v===workExpanded){ if(v) fitTray(); return; }
+  /* v: 'collapsed'|'half'|'full' or boolean for backwards compat */
+  if(v===true) v='full'; if(v===false) v='collapsed';
+  if(!isDock()) v='collapsed';
+  const w=$('#work');
+  if(v===workExpanded){ if(v!=='collapsed') fitTray(); return; }
+  const prev=workExpanded;
   workExpanded=v; trayAnimating();
   const from=w.offsetHeight;
-  if(v){ w.style.height=from+'px'; w.classList.add('expanded'); const to=trayTarget(); void w.offsetHeight; w.style.height=to+'px'; }
-  else { w.classList.remove('expanded'); w.style.height='auto'; const to=w.offsetHeight; w.style.height=from+'px'; void w.offsetHeight; w.style.height=to+'px'; }
+  w.classList.remove('expanded','half');
+  if(v==='half'){
+    w.style.height=from+'px'; w.classList.add('half');
+    renderSummaryCard();
+    const to=trayTarget('half'); void w.offsetHeight; w.style.height=to+'px';
+  } else if(v==='full'){
+    w.style.height=from+'px'; w.classList.add('expanded');
+    const to=trayTarget('full'); void w.offsetHeight; w.style.height=to+'px';
+  } else {
+    w.style.height='auto'; const to=w.offsetHeight; w.style.height=from+'px'; void w.offsetHeight; w.style.height=to+'px';
+  }
   syncScrim();
 }
 function swipeDown(el,onClose){
@@ -802,20 +865,71 @@ function swipeDown(el,onClose){
   el.addEventListener('pointerup',ev=>{ if(y0!==null&&ev.clientY-y0>56) onClose(); y0=null; });
   el.addEventListener('pointercancel',()=>{ y0=null; });
 }
-$('#sheet-scrim').addEventListener('click',()=>{ setWorkExpanded(false); setFilters(false); });
+/* Swipe up on the pill handle to half-expand */
+(function(){
+  const pill=$('#wk-pill'); let y0=null;
+  pill.addEventListener('pointerdown',ev=>{ y0=ev.clientY; });
+  pill.addEventListener('pointerup',ev=>{
+    if(y0===null) return;
+    const dy=ev.clientY-y0; y0=null;
+    if(dy<-30){ /* swipe up */
+      if(workExpanded==='collapsed') setWorkExpanded('half');
+      else if(workExpanded==='half') setWorkExpanded('full');
+    } else if(dy>30){ /* swipe down */
+      if(workExpanded==='full') setWorkExpanded('half');
+      else if(workExpanded==='half') setWorkExpanded('collapsed');
+    } else { /* tap */
+      if(workExpanded==='collapsed') setWorkExpanded('half');
+      else setWorkExpanded('collapsed');
+    }
+  });
+  pill.addEventListener('pointercancel',()=>{ y0=null; });
+})();
+$('#sheet-scrim').addEventListener('click',()=>{ setWorkExpanded('collapsed'); setFilters(false); });
 $('#filters-btn').addEventListener('click',()=>setFilters(!filtersOpen));
 $('#ff-close').addEventListener('click',()=>setFilters(false));
 $('#ff-done').addEventListener('click',()=>setFilters(false));
 $('#ff-clear').addEventListener('click',()=>{ resetFilters(); refreshAfterFilter(); });
-$('#wk-min').addEventListener('click',()=>setWorkExpanded(false));
+$('#wk-min').addEventListener('click',()=>setWorkExpanded('collapsed'));
 $('#wk-close').addEventListener('click',()=>closeWork());
-swipeDown($('.wk-head'),()=>setWorkExpanded(false)); swipeDown($('.ff-head'),()=>setFilters(false));
+swipeDown($('.wk-head'),()=>{
+  if(workExpanded==='full') setWorkExpanded('half');
+  else setWorkExpanded('collapsed');
+});
+swipeDown($('.ff-head'),()=>setFilters(false));
 document.addEventListener('keydown',ev=>{
   if(ev.key!=='Escape') return;
-  if(filtersOpen) setFilters(false); else if(workExpanded) setWorkExpanded(false);
+  if(filtersOpen) setFilters(false);
+  else if(workExpanded==='full') setWorkExpanded('half');
+  else if(workExpanded!=='collapsed') setWorkExpanded('collapsed');
   else if(pinnedYear!=null){ pinnedYear=null; updateYearUI(true); }
   else if(currentView==='case'&&!/^(INPUT|TEXTAREA|SELECT)$/.test((ev.target||{}).tagName||'')) closeWork();
 });
+/* Scroll-fade detection on logo grid */
+function updateScrollFade(){
+  const grid=$('#wp-grid');
+  if(!grid||getComputedStyle(grid).display!=='flex') return;
+  const sl=grid.scrollLeft, sw=grid.scrollWidth, cw=grid.clientWidth;
+  grid.classList.toggle('has-scroll-left',sl>8);
+  grid.classList.toggle('has-scroll-right',sl+cw<sw-8);
+}
+$('#wp-grid').addEventListener('scroll',updateScrollFade,{passive:true});
+/* Summary card renderer */
+function renderSummaryCard(){
+  const container=$('#wk-summary');
+  const e=ENTRIES.find(x=>x.id===featuredId);
+  if(!e){ container.innerHTML=''; return; }
+  const eng=ENG.get(e.engagement)||{name:'',color:'#999'};
+  const siblings=groupSiblings(e);
+  const displayName=siblings.length>1?e.companyGroup:e.company;
+  const chips=e.skills.slice(0,6).map(id=>{ const s=SKILL.get(id); return s?`<span class="tag" style="font-size:11px;padding:2px 7px"><i style="background:${s.color}"></i>${esc(s.short)}</span>`:''; }).join('');
+  container.innerHTML=`<div class="wk-summary-inner" style="--summary-accent:${eng.color}">
+    <div class="sum-top"><div class="frame-logo sum-logo">${logoHTML(e,'square')}</div><div class="sum-info"><p class="sum-company">${esc(displayName)}</p><p class="sum-role">${esc(e.role)}${e.title?' · '+esc(e.title):''}</p></div></div>
+    <div class="sum-meta">${badgeHTML(e)}<span>${esc(rangeText(e))} · ${esc(durText(e))}</span>${e.location?`<span>· ${esc(e.location)}</span>`:''}</div>
+    ${chips?`<div class="sum-skills">${chips}</div>`:''}
+    <div class="sum-actions"><a class="btn solid" href="#case-${esc(e.id)}" style="font-size:11.5px;padding:5px 10px">Case study &rarr;</a>${e.companySite?`<a class="btn" href="${esc(e.companySite)}" target="_blank" rel="noopener" style="font-size:11.5px;padding:5px 10px">Company site</a>`:''}</div>
+  </div>`;
+}
 
 /* ============================================================
    TIMELINE WINDOW
@@ -1337,7 +1451,7 @@ function renderFeatured(){
   if(renderedKey===key) return; renderedKey=key;
   if(!e){
     full.innerHTML=`<div class="feat-empty feat-in"><div class="frame-logo feat-frame"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="none" stroke="#9a9a92" stroke-width="2" stroke-dasharray="4 5"/></svg></div><p>Hover a role on the timeline, or pick a logo below, to feature it here.</p></div>`;
-    compact.innerHTML=`<div class="fc-text"><b>The Work</b><span>Tap a logo to open that work</span></div><button class="fc-toggle" type="button" data-act="expand" aria-label="Open The Work">&#9650;</button>`;
+    compact.innerHTML=`<div class="fc-text"><b>The Work</b><span>Tap a logo or swipe up to explore</span></div><button class="fc-toggle" type="button" data-act="expand" aria-label="Open The Work">&#9650;</button>`;
     return;
   }
   const chips=e.skills.map(id=>{ const s=SKILL.get(id); return s?`<span class="tag" title="${esc(s.name)}"><i style="background:${s.color}"></i>${esc(s.short)} · ${esc(durText(e))} of ${skillYearsAll(id)}y</span>`:''; }).join('');
@@ -1356,11 +1470,13 @@ function renderFeatured(){
     ${chips?`<div class="feat-skills">${chips}</div>`:''}
     <p class="feat-desc">${esc(e.description)}</p>
     <div class="actions">${(currentView==='case'&&currentCaseId===e.id)?'':`<a class="btn solid" href="#case-${esc(e.id)}">Case study &rarr;</a>`}${e.companySite?`<a class="btn" href="${esc(e.companySite)}" target="_blank" rel="noopener">Company site</a>`:''}${(currentView==='case'&&currentCaseId===e.id)?'<button type="button" class="btn quiet" data-act="close">Home</button>':'<button type="button" class="btn quiet" data-act="clear">Clear</button>'}</div></div>`;
-  compact.innerHTML=`<div class="frame-logo fc-logo">${logoHTML(e,'square')}</div><div class="fc-text"><b>${esc(e.company)}</b><span>${esc(e.role)} · ${esc(rangeText(e))} · ${esc(durText(e))}</span></div>${(currentView==='case'&&currentCaseId===e.id)?'<button class="fc-close" type="button" data-act="close" aria-label="Back to the main page">Home</button>':''}<button class="fc-toggle" type="button" data-act="expand" aria-label="Open The Work">&#9650;</button>`;
+  const eng=ENG.get(e.engagement)||{color:'#999'};
+  compact.innerHTML=`<span class="fc-dot" style="background:${eng.color}"></span><div class="frame-logo fc-logo">${logoHTML(e,'square')}</div><div class="fc-text"><b>${esc(e.company)}</b><span>${esc(e.role)} · ${esc(rangeText(e))} · ${esc(durText(e))}</span></div>${(currentView==='case'&&currentCaseId===e.id)?'<button class="fc-close" type="button" data-act="close" aria-label="Back to the main page">Home</button>':''}<button class="fc-toggle" type="button" data-act="expand" aria-label="Open The Work">&#9650;</button>`;
   if(globeReady){
     const id=featuredId;
     (window.requestIdleCallback||requestAnimationFrame)(()=>{ if(featuredId===id) renderGlobeInto('.feat-globe .globe-container', id); });
   }
+  if(workExpanded==='half') renderSummaryCard();
 }
 let _featureRAF=0;
 function featureEntry(e,opts){
@@ -1376,7 +1492,7 @@ let pendingFocusId=null;
 /* Closing The Work: leave the work page (if one is open), return to the charts and focus the last selected job. */
 function closeWork(){
   const id=(currentView==='case'&&currentCaseId)?currentCaseId:featuredId;
-  setWorkExpanded(false);
+  setWorkExpanded('collapsed');
   if(currentView==='case'){ pendingFocusId=id; location.hash='work'; return; }
   const e=ENTRIES.find(x=>x.id===id); if(e) focusEntry(e);
 }
@@ -1424,10 +1540,16 @@ function renderWork(){
     b.addEventListener('mouseenter',()=>{ if(!isTouch()) featureEntryHover(primary); });
     b.addEventListener('focus',()=>featureEntry(primary));
     b.title=grp.group?`${grp.group} · ${grp.entries.length} roles · ${groupRange}`:`${primary.company} · ${rangeText(primary)}`;
-    b.addEventListener('click',()=>{ if(currentView==='case'&&currentCaseId===primary.id) closeWork(); else location.hash='case-'+primary.id; });
+    b.addEventListener('click',()=>{
+      if(currentView==='case'&&currentCaseId===primary.id){ closeWork(); return; }
+      if(featuredId===primary.id&&workExpanded!=='collapsed'){ location.hash='case-'+primary.id; return; }
+      featureEntry(primary,{immediate:true,reveal:true});
+      if(workExpanded==='collapsed') setWorkExpanded('half');
+      else if(workExpanded==='half'){ renderSummaryCard(); fitTray(); }
+    });
     grid.appendChild(b);
   });
-  renderFeatured(); syncMarks(); fitTray();
+  renderFeatured(); syncMarks(); fitTray(); requestAnimationFrame(updateScrollFade);
 }
 $('#wp-grid').addEventListener('mouseleave',()=>{ clearTimeout(_hoverTimer); removeLogoClone(); if(currentView==='case'&&currentCaseId){ const e=ENTRIES.find(x=>x.id===currentCaseId); if(e) featureEntry(e); } });
 /* Floating logo hover clone — avoids clipping from overflow containers */
@@ -1455,7 +1577,7 @@ $('#wp-grid').addEventListener('mouseout',ev=>{
 });
 $('#work').addEventListener('click',ev=>{
   const a=ev.target.closest('[data-act]'); if(!a) return;
-  if(a.dataset.act==='expand') setWorkExpanded(true); else if(a.dataset.act==='clear') clearFeature(); else if(a.dataset.act==='close') closeWork();
+  if(a.dataset.act==='expand'){ if(workExpanded==='collapsed') setWorkExpanded('half'); else if(workExpanded==='half') setWorkExpanded('full'); else setWorkExpanded('collapsed'); } else if(a.dataset.act==='clear') clearFeature(); else if(a.dataset.act==='close') closeWork();
 });
 let _prevFeaturedId=null;
 function syncMarks(){
@@ -1581,7 +1703,7 @@ function onResize(){
   rzT=setTimeout(()=>{
     fitInterests(); fitTray();
     if(!isPhone()&&filtersOpen) setFilters(false);
-    if(!isDock()&&workExpanded) setWorkExpanded(false);
+    if(!isDock()&&workExpanded!=='collapsed') setWorkExpanded('collapsed');
     syncScrim();
     if(currentView!=='home'||!Store.ready) return;
     const old=CHART_W+':'+G.stacked; measureLayout();
