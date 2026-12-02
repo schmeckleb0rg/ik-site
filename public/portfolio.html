@@ -279,11 +279,6 @@
   .grid-empty{ color:var(--muted); font-family:var(--font-ui); font-size:13px; padding:8px 0; }
 
   /* ---------- case study ---------- */
-  .case-nav{ position:sticky; top:0; z-index:25; background:var(--page); padding:8px 0; margin-top:-8px; display:flex; align-items:center; gap:12px; margin-bottom:6px; font-family:var(--font-ui); font-size:13px; flex-wrap:wrap; }
-  .case-nav .spacer{ flex:1; }
-  .case-nav a{ text-decoration:none; color:var(--ink); border:1px solid var(--line); background:#fff; padding:6px 11px; border-radius:6px; }
-  .case-nav a:hover{ border-color:var(--ink); }
-  .case-nav a.off{ opacity:.35; pointer-events:none; }
   .case-card{ border:1.5px solid #222; background:#fff; }
   .case-head{ display:flex; gap:20px; align-items:center; padding:26px 28px 18px; flex-wrap:wrap; }
   .case-logo{ width:104px; height:104px; }
@@ -372,7 +367,6 @@
     .work.expanded .wk-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(48px,1fr)); gap:10px; overflow:auto; flex:0 1 auto; margin-top:auto; padding:8px 14px 14px; align-content:start; scroll-snap-type:none; }
     .work.expanded .logo-tile{ padding:0; }
     .work.expanded .logo-tile .frame-logo{ width:100%; height:auto; aspect-ratio:1/1; }
-    .case-nav{ display:none; }
   }
 
   /* ============ touch ============ */
@@ -1104,7 +1098,8 @@ function renderGantt(animate){
         const bracketX=st?2:1, bracketY=top+4, bracketH=grp.count*baseRowH-8;
         svgEl('rect',{x:bracketX,y:bracketY,width:2.5,height:bracketH,rx:1,fill:'var(--accent)',opacity:'.35'},svg);
       }
-      const x1=xForYear(Math.max(e.startYear,viewStart)), x2=xForYear(Math.min(e.endYear,viewEnd)+1);
+      const eStartFrac=e.startYear+(e.startMonth-1)/12, eEndFrac=e.endYear+(e.endMonth)/12;
+      const x1=xForYear(Math.max(eStartFrac,viewStart)), x2=xForYear(Math.min(eEndFrac,viewEnd+1));
       const w=Math.max(x2-x1-1.5,6), by=st?top+24:top+5;
       const face=svgEl('rect',{class:'face',x:x1,y:by,width:w,height:15,rx:1,fill:color},g);
       if(w>=30){ const m=durMonths(e), y=Math.floor(m/12), mo=m%12; const bt=svgEl('text',{class:'bar-text',x:x1+6,y:by+11,fill:readableOn(color)},g); bt.textContent=(e.ongoing?'':'')+y+'y'+(mo>0?mo+'m':'')+(e.ongoing?' ▸':''); }
@@ -1491,9 +1486,6 @@ function renderCase(id){
   const contrib=skills.map(s=>{ const tot=skillYearsAll(s.id), me=Math.min(durYears(e),tot); return `<div class="contrib"><span class="c-name"><i style="background:${s.color}"></i>${esc(s.short)}</span><span class="c-bar"><span class="c-total" style="width:${(tot/maxSkill*100).toFixed(1)}%"></span><span class="c-this" style="width:${(me/maxSkill*100).toFixed(1)}%;background:${s.color}"></span></span><span class="c-num">${me}y of ${tot}y</span></div>`; }).join('');
   const progHTML=e.programs.length?`<div class="case-sec"><h2>Education</h2>${e.programs.map(p=>{const school=p.subSchool||e.company;const img=p.image?`<img src="${esc(p.image)}" alt="${esc(school)}" style="width:40px;height:40px;object-fit:contain;border-radius:4px;border:1px solid var(--line);background:#faf9f6;vertical-align:middle;margin-right:10px">`:'';const lines=[];if(p.majors&&p.majors.length)p.majors.forEach(m=>lines.push(`${esc(e.title||'')}, ${esc(m)}`));if(p.minors&&p.minors.length)p.minors.forEach(m=>lines.push(`Minor in ${esc(m)}`));return `<div style="margin-bottom:10px;display:flex;align-items:flex-start;gap:10px">${img?`<div style="flex:0 0 auto;padding-top:2px">${img}</div>`:''}<div><h3 style="margin:0 0 2px;font-size:22px;font-weight:500">${esc(school)}</h3>${lines.length?`<div style="font-size:17px;color:#444;line-height:1.6">${lines.join('<br>')}</div>`:''}</div></div>`;}).join('')}</div>`:'';
   view.innerHTML=`
-    <div class="case-nav ui"><span class="spacer"></span>
-      <a href="${prev?'#case-'+esc(prev.id):'#work'}" class="pn ${prev?'':'off'}">&larr; ${prev?esc(trunc(prev.company,18)):'Previous'}</a>
-      <a href="${next?'#case-'+esc(next.id):'#work'}" class="pn ${next?'':'off'}">${next?esc(trunc(next.company,18)):'Next'} &rarr;</a></div>
     <article class="case-card">
       <header class="case-head"><div class="frame-logo case-logo">${logoHTML(e)}</div>
         <div><p class="eyebrow">${esc(e.industry)}${e.industry&&e.role?' · ':''}${esc(e.role)}</p><h1>${esc(e.company)}</h1>
