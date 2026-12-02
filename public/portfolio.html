@@ -259,7 +259,7 @@
   .gantt-row.pulse .row-bg{ animation:rowPulse 2.2s ease-out; }
   .wk-grid{ position:relative; display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; padding:10px 16px 14px; overflow:auto; flex:0 1 auto; margin-top:auto; min-height:0; align-content:start; }
   .logo-tile{ background:none; border:none; padding:0; cursor:pointer; text-align:center; display:flex; flex-direction:column; align-items:center; gap:4px; transition:opacity .15s ease; }
-  .logo-tile .frame-logo{ width:100%; aspect-ratio:1/1; transition:border-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; position:relative; will-change:transform; }
+  .logo-tile .frame-logo{ width:100%; aspect-ratio:1/1; transition:border-color .2s ease, transform .25s cubic-bezier(.2,.8,.2,1), box-shadow .2s ease; position:relative; }
   /* Dock mode: horizontal scroll strip */
   body.viewing-work .wk-grid{ display:flex; gap:2px; padding:2px 10px 6px; overflow-x:auto; overflow-y:hidden; flex:0 0 auto; scroll-snap-type:x proximity; overscroll-behavior-x:contain; align-content:normal; }
   body.viewing-work .logo-tile{ flex:0 0 auto; padding:8px 5px; scroll-snap-align:center; }
@@ -1297,8 +1297,8 @@ function renderGlobeInto(selector, entryId){
       .polygonAltitude(d=>{const r=(d.properties||{}).region; return r==='lake'?0.006:0.005;})
       .ringsData(markers)
       .ringLat(d=>d.locationLat).ringLng(d=>d.locationLng)
-      .ringColor(()=>t=>`rgba(78,167,46,${Math.max(0,1-t)})`)
-      .ringMaxRadius(6).ringPropagationSpeed(1.5).ringRepeatPeriod(800).ringAltitude(0.005)
+      .ringColor(d=>t=>`rgba(78,167,46,${t<0.3?1:Math.max(0,1.4*(1-t))})`)
+      .ringMaxRadius(5).ringPropagationSpeed(1.5).ringRepeatPeriod(700).ringAltitude(0.015)
       .htmlElementsData(markers)
       .htmlLat(d=>d.locationLat).htmlLng(d=>d.locationLng).htmlAltitude(0.013)
       .htmlElement(()=>{
