@@ -1,16 +1,17 @@
 import Link from "next/link";
-import { supabase } from "@/lib/supabase";
+import { createServiceClient } from "@/lib/supabase-server";
 import { formatCurrency, formatDateTime } from "@/lib/format";
 
 async function getStats() {
+  const db = createServiceClient();
   const now = new Date();
   const year = now.getFullYear();
   const yearStart = `${year}-01-01`;
 
   const [expensesRes, remindersRes, todosRes] = await Promise.all([
-    supabase.from("expenses").select("amount, date").gte("date", yearStart),
-    supabase.from("reminders").select("id, title, remind_at, completed").eq("completed", false).order("remind_at", { ascending: true }).limit(5),
-    supabase.from("todo_items").select("id, completed").eq("completed", false),
+    db.from("expenses").select("amount, date").gte("date", yearStart),
+    db.from("reminders").select("id, title, remind_at, completed").eq("completed", false).order("remind_at", { ascending: true }).limit(5),
+    db.from("todo_items").select("id, completed").eq("completed", false),
   ]);
 
   const ytdExpenses = (expensesRes.data ?? []).reduce((s: number, e: { amount: number }) => s + e.amount, 0);

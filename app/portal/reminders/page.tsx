@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import { supabase } from "@/lib/supabase";
 import type { Reminder } from "@/lib/supabase";
 import { formatDateTime } from "@/lib/format";
+import { fetchReminders as fetchRemindersAction, createReminder, updateReminder, deleteReminder as deleteReminderAction } from "@/app/portal/actions";
 
 const inp = "w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-800 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500";
 
@@ -22,7 +22,7 @@ export default function RemindersPage() {
   const [saveError, setSaveError] = useState("");
 
   async function fetchReminders() {
-    const { data, error } = await supabase.from("reminders").select("*").order("remind_at", { ascending: true, nullsFirst: false });
+    const { data, error } = await fetchRemindersAction();
     if (error) {
       setFetchError("Failed to load reminders. Please try refreshing.");
     } else {
@@ -61,8 +61,8 @@ export default function RemindersPage() {
       remind_at: form.remind_at ? new Date(form.remind_at).toISOString() : null,
     };
     const { error } = editingId
-      ? await supabase.from("reminders").update(payload).eq("id", editingId)
-      : await supabase.from("reminders").insert({ ...payload, completed: false });
+      ? await updateReminder(editingId, payload)
+      : await createReminder({ ...payload, completed: false } as Omit<Reminder, "id" | "created_at">);
     setSaving(false);
     if (error) {
       setSaveError("Failed to save reminder. Please try again.");
@@ -74,12 +74,12 @@ export default function RemindersPage() {
 
   async function toggleComplete(r: Reminder) {
     const updated = !r.completed;
-    await supabase.from("reminders").update({ completed: updated }).eq("id", r.id);
+    await updateReminder(r.id, { completed: updated });
     setReminders((prev) => prev.map((x) => x.id === r.id ? { ...x, completed: updated } : x));
   }
 
   async function handleDelete(id: string) {
-    await supabase.from("reminders").delete().eq("id", id);
+    await deleteReminderAction(id);
     setReminders((prev) => prev.filter((r) => r.id !== id));
     setConfirmDeleteId(null);
   }

@@ -1,9 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
 import type { TodoList, TodoItem } from "@/lib/supabase";
 import { formatDate } from "@/lib/format";
+import {
+  fetchTodoListsAndItems,
+  createTodoList,
+  updateTodoList,
+  deleteTodoList,
+  createTodoItem,
+  updateTodoItem,
+  deleteTodoItem,
+} from "@/app/portal/actions";
 
 const LIST_COLORS = ["#6366F1", "#10B981", "#8B5CF6", "#F59E0B", "#3B82F6", "#EF4444"];
 
@@ -19,17 +27,14 @@ export default function TodosPage() {
   const [fetchError, setFetchError] = useState("");
 
   async function fetchAll() {
-    const [listsRes, itemsRes] = await Promise.all([
-      supabase.from("todo_lists").select("*").order("position"),
-      supabase.from("todo_items").select("*").order("position"),
-    ]);
-    if (listsRes.error || itemsRes.error) {
+    const { data, error } = await fetchTodoListsAndItems();
+    if (error) {
       setFetchError("Failed to load to-do lists. Please try refreshing.");
     } else {
       setFetchError("");
     }
-    const allLists = (listsRes.data ?? []) as TodoList[];
-    const allItems = (itemsRes.data ?? []) as TodoItem[];
+    const allLists = data?.lists ?? [];
+    const allItems = data?.items ?? [];
     setLists(allLists);
     const grouped: Record<string, TodoItem[]> = {};
     allLists.forEach((l) => { grouped[l.id] = allItems.filter((i) => i.list_id === l.id); });
@@ -42,21 +47,20 @@ export default function TodosPage() {
   async function addList() {
     if (!newListName.trim()) return;
     const color = LIST_COLORS[lists.length % LIST_COLORS.length];
-    const { data } = await supabase.from("todo_lists").insert({ name: newListName.trim(), color, position: lists.length }).select().single();
-    if (data) { setLists((prev) => [...prev, data as TodoList]); setItems((prev) => ({ ...prev, [data.id]: [] })); }
+    const { data } = await createTodoList({ name: newListName.trim(), color, position: lists.length });
+    if (data) { setLists((prev) => [...prev, data]); setItems((prev) => ({ ...prev, [data.id]: [] })); }
     setNewListName("");
   }
 
   async function renameList(id: string) {
     if (!editingListName.trim()) return;
-    await supabase.from("todo_lists").update({ name: editingListName.trim() }).eq("id", id);
+    await updateTodoList(id, { name: editingListName.trim() });
     setLists((prev) => prev.map((l) => l.id === id ? { ...l, name: editingListName.trim() } : l));
     setEditingListId(null);
   }
 
   async function deleteList(id: string) {
-    await supabase.from("todo_items").delete().eq("list_id", id);
-    await supabase.from("todo_lists").delete().eq("id", id);
+    await deleteTodoList(id);
     setLists((prev) => prev.filter((l) => l.id !== id));
     setItems((prev) => { const n = { ...prev }; delete n[id]; return n; });
     setConfirmDeleteListId(null);
@@ -66,14 +70,14 @@ export default function TodosPage() {
     const text = (newItemText[listId] ?? "").trim();
     if (!text) return;
     const position = (items[listId] ?? []).length;
-    const { data } = await supabase.from("todo_items").insert({ list_id: listId, text, completed: false, position, due_date: null }).select().single();
-    if (data) setItems((prev) => ({ ...prev, [listId]: [...(prev[listId] ?? []), data as TodoItem] }));
+    const { data } = await createTodoItem({ list_id: listId, text, completed: false, position, due_date: null });
+    if (data) setItems((prev) => ({ ...prev, [listId]: [...(prev[listId] ?? []), data] }));
     setNewItemText((prev) => ({ ...prev, [listId]: "" }));
   }
 
   async function toggleItem(listId: string, item: TodoItem) {
     const updated = !item.completed;
-    await supabase.from("todo_items").update({ completed: updated }).eq("id", item.id);
+    await updateTodoItem(item.id, { completed: updated });
     setItems((prev) => ({
       ...prev,
       [listId]: prev[listId].map((i) => i.id === item.id ? { ...i, completed: updated } : i),
@@ -81,7 +85,7 @@ export default function TodosPage() {
   }
 
   async function deleteItem(listId: string, itemId: string) {
-    await supabase.from("todo_items").delete().eq("id", itemId);
+    await deleteTodoItem(itemId);
     setItems((prev) => ({ ...prev, [listId]: prev[listId].filter((i) => i.id !== itemId) }));
   }
 

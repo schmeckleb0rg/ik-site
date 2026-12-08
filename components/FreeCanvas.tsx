@@ -1,8 +1,16 @@
 "use client";
 
 import { useEffect, useRef, useState, useCallback } from "react";
-import { supabase } from "@/lib/supabase";
 import type { CanvasObject, CanvasThread } from "@/lib/supabase";
+import {
+  fetchCanvasData,
+  createCanvasObject,
+  updateCanvasObject,
+  deleteCanvasObject,
+  createCanvasThread,
+  deleteCanvasThread,
+  uploadCanvasImage,
+} from "@/app/portal/actions";
 
 const CANVAS_W = 4000;
 const CANVAS_H = 3000;
@@ -51,17 +59,14 @@ export default function FreeCanvas({ canvasType, supabaseUrl }: Props) {
   const [loadError, setLoadError] = useState("");
 
   async function load() {
-    const [objRes, thrRes] = await Promise.all([
-      supabase.from("canvas_objects").select("*").eq("canvas", canvasType).order("created_at"),
-      supabase.from("canvas_threads").select("*").eq("canvas", canvasType),
-    ]);
-    if (objRes.error || thrRes.error) {
+    const { data, error } = await fetchCanvasData(canvasType);
+    if (error) {
       setLoadError("Failed to load canvas. Please try refreshing.");
     } else {
       setLoadError("");
     }
-    setObjects((objRes.data ?? []) as CanvasObject[]);
-    setThreads((thrRes.data ?? []) as CanvasThread[]);
+    setObjects(data?.objects ?? []);
+    setThreads(data?.threads ?? []);
     setLoading(false);
   }
 
@@ -94,7 +99,7 @@ export default function FreeCanvas({ canvasType, supabaseUrl }: Props) {
     dragging.current = null;
     document.body.classList.remove("canvas-dragging");
     const obj = objects.find((o) => o.id === id);
-    if (obj) await supabase.from("canvas_objects").update({ position_x: obj.position_x, position_y: obj.position_y }).eq("id", id);
+    if (obj) await updateCanvasObject(id, { position_x: obj.position_x, position_y: obj.position_y });
     forceUpdate((n) => n + 1); // re-render SVG lines
   }
 
@@ -112,17 +117,17 @@ export default function FreeCanvas({ canvasType, supabaseUrl }: Props) {
              (t.from_object_id === id && t.to_object_id === connectFrom)
     );
     if (!exists) {
-      const { data } = await supabase.from("canvas_threads").insert({
+      const { data } = await createCanvasThread({
         canvas: canvasType, from_object_id: connectFrom, to_object_id: id, label: null,
-      }).select().single();
-      if (data) setThreads((prev) => [...prev, data as CanvasThread]);
+      });
+      if (data) setThreads((prev) => [...prev, data]);
     }
     setConnectFrom(null);
     setConnectMode(false);
   }
 
   async function deleteThread(id: string) {
-    await supabase.from("canvas_threads").delete().eq("id", id);
+    await deleteCanvasThread(id);
     setThreads((prev) => prev.filter((t) => t.id !== id));
     setConfirmThreadId(null);
   }
@@ -136,10 +141,10 @@ export default function FreeCanvas({ canvasType, supabaseUrl }: Props) {
 
     let storage_path: string | null = null;
     if (type === "photo" && file) {
-      const ext = file.name.split(".").pop();
-      const path = `canvas-images/${Date.now()}.${ext}`;
-      const { error } = await supabase.storage.from("canvas-images").upload(path, file);
-      if (!error) storage_path = path;
+      const fd = new FormData();
+      fd.append("file", file);
+      const result = await uploadCanvasImage(fd);
+      if (result.path) storage_path = result.path;
     }
 
     const payload: Partial<CanvasObject> = {
@@ -153,20 +158,19 @@ export default function FreeCanvas({ canvasType, supabaseUrl }: Props) {
       ...data,
     };
 
-    const { data: row } = await supabase.from("canvas_objects").insert(payload).select().single();
-    if (row) setObjects((prev) => [...prev, row as CanvasObject]);
+    const { data: row } = await createCanvasObject(payload);
+    if (row) setObjects((prev) => [...prev, row]);
     setAddModal(null);
   }
 
   async function updateObject(id: string, patch: Partial<CanvasObject>) {
-    await supabase.from("canvas_objects").update(patch).eq("id", id);
+    await updateCanvasObject(id, patch);
     setObjects((prev) => prev.map((o) => o.id === id ? { ...o, ...patch } : o));
     setEditObj(null);
   }
 
   async function deleteObject(id: string) {
-    await supabase.from("canvas_threads").delete().or(`from_object_id.eq.${id},to_object_id.eq.${id}`);
-    await supabase.from("canvas_objects").delete().eq("id", id);
+    await deleteCanvasObject(id);
     setObjects((prev) => prev.filter((o) => o.id !== id));
     setThreads((prev) => prev.filter((t) => t.from_object_id !== id && t.to_object_id !== id));
     setConfirmDeleteId(null);

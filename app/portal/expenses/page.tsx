@@ -1,9 +1,10 @@
-import { supabase } from "@/lib/supabase";
+import { createServiceClient } from "@/lib/supabase-server";
 import type { Expense } from "@/lib/supabase";
 import ExpensesClient from "./ExpensesClient";
 
 export default async function ExpensesPage() {
-  const { data } = await supabase
+  const db = createServiceClient();
+  const { data } = await db
     .from("expenses")
     .select("*")
     .order("date", { ascending: false });

@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useMemo, useRef } from "react";
-import { supabase, EXPENSE_CATEGORIES } from "@/lib/supabase";
+import { EXPENSE_CATEGORIES } from "@/lib/supabase";
 import { formatCurrency, formatDate } from "@/lib/format";
 import type { Expense } from "@/lib/supabase";
 import * as XLSX from "xlsx";
+import { fetchExpenses as fetchExpensesAction, createExpense, updateExpense, deleteExpense } from "@/app/portal/actions";
 
 const BLANK = {
   date: new Date().toISOString().split("T")[0],
@@ -42,7 +43,7 @@ export default function ExpensesClient({ initialExpenses }: { initialExpenses: E
   const [saveError, setSaveError] = useState("");
 
   async function fetchExpenses() {
-    const { data } = await supabase.from("expenses").select("*").order("date", { ascending: false });
+    const { data } = await fetchExpensesAction();
     setExpenses((data ?? []) as Expense[]);
   }
 
@@ -76,16 +77,16 @@ export default function ExpensesClient({ initialExpenses }: { initialExpenses: E
     setSaving(true);
     const payload = { date: form.date, category: form.category, description: form.description || "", vendor: form.vendor || null, amount: parseFloat(form.amount), notes: form.notes || null };
     const { error } = editingId
-      ? await supabase.from("expenses").update(payload).eq("id", editingId)
-      : await supabase.from("expenses").insert(payload);
+      ? await updateExpense(editingId, payload)
+      : await createExpense(payload as Omit<Expense, "id" | "created_at">);
     setSaving(false);
-    if (error) { setSaveError(`Failed to save: ${error.message}`); return; }
+    if (error) { setSaveError(`Failed to save: ${error}`); return; }
     cancelForm();
     await fetchExpenses();
   }
 
   async function handleDelete(id: string) {
-    await supabase.from("expenses").delete().eq("id", id);
+    await deleteExpense(id);
     setConfirmDeleteId(null);
     await fetchExpenses();
   }

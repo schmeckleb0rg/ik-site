@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import { supabase } from "@/lib/supabase";
 import type { Contact } from "@/lib/supabase";
+import { fetchContacts as fetchContactsAction, createContact, updateContact, deleteContact as deleteContactAction } from "@/app/portal/actions";
 
 const BLANK: Omit<Contact, "id" | "created_at"> = {
   name: "", title: null, company: null, email: null, phone: null, notes: null, priority: false,
@@ -23,7 +23,7 @@ export default function ContactsPage() {
   const [saveError, setSaveError] = useState("");
 
   async function fetchContacts() {
-    const { data, error } = await supabase.from("contacts").select("*").order("priority", { ascending: false }).order("name");
+    const { data, error } = await fetchContactsAction();
     if (error) {
       setFetchError("Failed to load contacts. Please try refreshing.");
     } else {
@@ -54,8 +54,8 @@ export default function ContactsPage() {
     setSaveError("");
     const payload = { name: form.name.trim(), title: form.title || null, company: form.company || null, email: form.email || null, phone: form.phone || null, notes: form.notes || null, priority: form.priority };
     const { error } = editingId
-      ? await supabase.from("contacts").update(payload).eq("id", editingId)
-      : await supabase.from("contacts").insert(payload);
+      ? await updateContact(editingId, payload)
+      : await createContact(payload as Omit<Contact, "id" | "created_at">);
     setSaving(false);
     if (error) {
       setSaveError("Failed to save contact. Please try again.");
@@ -66,12 +66,12 @@ export default function ContactsPage() {
   }
 
   async function togglePriority(c: Contact) {
-    await supabase.from("contacts").update({ priority: !c.priority }).eq("id", c.id);
+    await updateContact(c.id, { priority: !c.priority });
     setContacts((prev) => prev.map((x) => x.id === c.id ? { ...x, priority: !x.priority } : x));
   }
 
   async function handleDelete(id: string) {
-    await supabase.from("contacts").delete().eq("id", id);
+    await deleteContactAction(id);
     setContacts((prev) => prev.filter((c) => c.id !== id));
     setConfirmDeleteId(null);
   }
