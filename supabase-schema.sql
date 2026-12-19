@@ -133,7 +133,11 @@ create table if not exists portfolio_entries (
   -- Group multiple roles at the same company
   company_group text default null,
   -- Per-shape logo placement: { square: {scale,x,y}, wide: {…}, … }
-  logo_styles   jsonb default '{}'::jsonb
+  logo_styles   jsonb default '{}'::jsonb,
+  -- Subprojects within an entry
+  subprojects   jsonb default '[]'::jsonb,
+  -- Entry-level media items
+  media         jsonb default '[]'::jsonb
 );
 
 -- ─── Portfolio Settings (single row) ────────────────────────────────────────────
@@ -181,3 +185,5 @@ on conflict do nothing;
 -- ALTER TABLE portfolio_entries ADD COLUMN IF NOT EXISTS programs jsonb default '[]'::jsonb;
 -- ALTER TABLE portfolio_entries ADD COLUMN IF NOT EXISTS company_group text default null;
 -- ALTER TABLE portfolio_entries ADD COLUMN IF NOT EXISTS logo_styles jsonb default '{}'::jsonb;
+-- ALTER TABLE portfolio_entries ADD COLUMN IF NOT EXISTS subprojects jsonb default '[]'::jsonb;
+-- ALTER TABLE portfolio_entries ADD COLUMN IF NOT EXISTS media jsonb default '[]'::jsonb;

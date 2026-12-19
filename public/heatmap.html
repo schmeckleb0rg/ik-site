@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skills Heatmap — Prototype</title>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a1a;
+    --paper: #ffffff;
+    --page: #f4f3ef;
+    --line: #d8d8d2;
+    --divider: #e9e9e4;
+    --muted: #6b6b64;
+    --accent: #2b5959;
+    --accent-soft: #e8efed;
+    --font-display: 'EB Garamond', Georgia, serif;
+    --font-ui: 'Inter', system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; }
+  body {
+    font-family: var(--font-ui);
+    background: var(--page);
+    color: var(--ink);
+    padding: 32px;
+    min-height: 100vh;
+  }
+  h1 {
+    font-family: var(--font-display);
+    font-size: 28px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .heatmap-wrap {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px;
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: separate;
+    border-spacing: 2px;
+    width: max-content;
+  }
+  th {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--muted);
+    padding: 4px 6px;
+    white-space: nowrap;
+  }
+  th.year {
+    text-align: center;
+    min-width: 38px;
+    font-variant-numeric: tabular-nums;
+  }
+  th.skill-label {
+    text-align: right;
+    padding-right: 10px;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink);
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  td.cell {
+    width: 38px;
+    height: 28px;
+    border-radius: 4px;
+    cursor: default;
+    position: relative;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  td.cell:hover {
+    transform: scale(1.2);
+    z-index: 2;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  td.cell.empty {
+    background: var(--divider);
+    opacity: 0.4;
+  }
+  .skill-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: middle;
+  }
+  /* Tooltip */
+  .tooltip {
+    position: fixed;
+    background: var(--ink);
+    color: #fff;
+    font-size: 12px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    pointer-events: none;
+    z-index: 100;
+    opacity: 0;
+    transition: opacity 0.12s;
+    white-space: nowrap;
+    font-family: var(--font-ui);
+  }
+  .tooltip.show { opacity: 1; }
+  .tooltip strong { font-weight: 600; }
+  /* Summary row */
+  td.total-cell {
+    font-size: 11px;
+    font-weight: 600;
+    text-align: center;
+    color: var(--muted);
+    padding: 4px 2px 0;
+    font-variant-numeric: tabular-nums;
+  }
+  th.total-label {
+    text-align: right;
+    padding-right: 10px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+  /* Legend */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 16px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .legend-scale {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+  }
+  .legend-scale span {
+    display: block;
+    width: 16px;
+    height: 12px;
+    border-radius: 2px;
+    background: var(--accent);
+  }
+  .loading {
+    text-align: center;
+    padding: 60px 0;
+    color: var(--muted);
+    font-size: 14px;
+  }
+</style>
+</head>
+<body>
+
+<h1>Skills Heatmap</h1>
+<p class="subtitle">Months of experience per skill per year — prototype</p>
+
+<div class="heatmap-wrap" id="heatmap-wrap">
+  <div class="loading" id="loading">Loading portfolio data…</div>
+</div>
+
+<div id="tooltip" class="tooltip"></div>
+
+<script>
+(async function() {
+  const wrap = document.getElementById('heatmap-wrap');
+  const tip = document.getElementById('tooltip');
+
+  // Fetch data
+  let data;
+  try {
+    const r = await fetch('/api/portfolio');
+    if (!r.ok) throw new Error(r.statusText);
+    data = await r.json();
+  } catch (err) {
+    wrap.innerHTML = `<div class="loading">Failed to load data: ${err.message}</div>`;
+    return;
+  }
+
+  const entries = data.entries || [];
+  const skills = (data.settings?.skills || []);
+
+  if (!entries.length || !skills.length) {
+    wrap.innerHTML = '<div class="loading">No data to display.</div>';
+    return;
+  }
+
+  // Compute year range
+  const allYears = entries.flatMap(e => [e.startYear || e.start_year, e.endYear || e.end_year || new Date().getFullYear()]);
+  const minYear = Math.min(...allYears);
+  const maxYear = Math.max(...allYears);
+  const years = [];
+  for (let y = minYear; y <= maxYear; y++) years.push(y);
+
+  // Normalize entry fields (handle both camelCase and snake_case)
+  const norm = entries.map(e => ({
+    startYear: e.startYear ?? e.start_year,
+    startMonth: e.startMonth ?? e.start_month ?? 1,
+    endYear: e.endYear ?? e.end_year ?? maxYear,
+    endMonth: e.endMonth ?? e.end_month ?? 12,
+    ongoing: e.ongoing ?? false,
+    skills: e.skills || [],
+  }));
+
+  // Compute months per (skill, year)
+  // Returns a Map<skillId, Map<year, monthCount>>
+  function computeHeatmap() {
+    const map = new Map();
+    skills.forEach(s => {
+      const yearMap = new Map();
+      years.forEach(y => yearMap.set(y, 0));
+      map.set(s.id, yearMap);
+    });
+
+    norm.forEach(e => {
+      const ey = e.ongoing ? maxYear : e.endYear;
+      const em = e.ongoing ? 12 : e.endMonth;
+      e.skills.forEach(skillId => {
+        const yearMap = map.get(skillId);
+        if (!yearMap) return;
+        for (let y = e.startYear; y <= ey; y++) {
+          const ms = (y === e.startYear) ? e.startMonth : 1;
+          const me = (y === ey) ? em : 12;
+          const months = Math.max(0, me - ms + 1);
+          yearMap.set(y, Math.min(12, yearMap.get(y) + months));
+        }
+      });
+    });
+
+    return map;
+  }
+
+  const heatmap = computeHeatmap();
+
+  // Find global max for scaling (should be 12 max, but clamp)
+  let globalMax = 0;
+  heatmap.forEach(yearMap => {
+    yearMap.forEach(v => { if (v > globalMax) globalMax = v; });
+  });
+  if (globalMax === 0) globalMax = 1;
+
+  // Parse hex color to RGB
+  function hexToRgb(hex) {
+    hex = hex.replace('#', '');
+    if (hex.length === 3) hex = hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+    const n = parseInt(hex, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+
+  // Build table
+  const table = document.createElement('table');
+
+  // Header row: empty corner + year labels
+  const thead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+  headerRow.innerHTML = '<th></th>' + years.map(y => `<th class="year">${y}</th>`).join('') + '<th class="year" style="color:var(--accent)">Total</th>';
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+
+  // Sort skills by total months descending
+  const skillTotals = skills.map(s => {
+    const yearMap = heatmap.get(s.id);
+    let total = 0;
+    yearMap.forEach(v => total += v);
+    return { ...s, total };
+  }).sort((a, b) => b.total - a.total);
+
+  skillTotals.forEach(s => {
+    const yearMap = heatmap.get(s.id);
+    const row = document.createElement('tr');
+
+    // Skill label
+    const th = document.createElement('th');
+    th.className = 'skill-label';
+    th.innerHTML = `<span class="skill-dot" style="background:${s.color}"></span>${s.name}`;
+    row.appendChild(th);
+
+    // Year cells
+    years.forEach(y => {
+      const months = yearMap.get(y) || 0;
+      const td = document.createElement('td');
+      td.className = 'cell' + (months === 0 ? ' empty' : '');
+
+      if (months > 0) {
+        const intensity = months / 12;
+        const [r, g, b] = hexToRgb(s.color);
+        // Minimum opacity 0.15 for visible cells, max 1.0
+        const alpha = 0.15 + intensity * 0.85;
+        td.style.background = `rgba(${r},${g},${b},${alpha})`;
+      }
+
+      td.dataset.skill = s.name;
+      td.dataset.year = y;
+      td.dataset.months = months;
+      td.dataset.color = s.color;
+      row.appendChild(td);
+    });
+
+    // Total cell
+    const totalTd = document.createElement('td');
+    totalTd.className = 'total-cell';
+    const totalYears = (s.total / 12).toFixed(1);
+    totalTd.textContent = s.total > 0 ? `${totalYears}y` : '—';
+    row.appendChild(totalTd);
+
+    tbody.appendChild(row);
+  });
+
+  // Bottom summary row: total months per year across all skills
+  const summaryRow = document.createElement('tr');
+  const summaryTh = document.createElement('th');
+  summaryTh.className = 'total-label';
+  summaryTh.textContent = 'Active Skills';
+  summaryRow.appendChild(summaryTh);
+
+  years.forEach(y => {
+    let activeCount = 0;
+    skillTotals.forEach(s => {
+      const yearMap = heatmap.get(s.id);
+      if ((yearMap.get(y) || 0) > 0) activeCount++;
+    });
+    const td = document.createElement('td');
+    td.className = 'total-cell';
+    td.textContent = activeCount || '—';
+    summaryRow.appendChild(td);
+  });
+
+  // Grand total
+  const grandTd = document.createElement('td');
+  grandTd.className = 'total-cell';
+  const grandTotal = skillTotals.reduce((sum, s) => sum + s.total, 0);
+  grandTd.textContent = `${(grandTotal / 12).toFixed(1)}y`;
+  grandTd.style.color = 'var(--accent)';
+  grandTd.style.fontWeight = '700';
+  summaryRow.appendChild(grandTd);
+  tbody.appendChild(summaryRow);
+
+  table.appendChild(tbody);
+
+  // Replace loading with table
+  wrap.innerHTML = '';
+  wrap.appendChild(table);
+
+  // Legend
+  const legend = document.createElement('div');
+  legend.className = 'legend';
+  legend.innerHTML = `
+    <span>Intensity:</span>
+    <div class="legend-scale">
+      <span style="opacity:0.15"></span>
+      <span style="opacity:0.35"></span>
+      <span style="opacity:0.55"></span>
+      <span style="opacity:0.75"></span>
+      <span style="opacity:1"></span>
+    </div>
+    <span>1 mo → 12 mo</span>
+  `;
+  wrap.appendChild(legend);
+
+  // Tooltip
+  table.addEventListener('mousemove', ev => {
+    const cell = ev.target.closest('td.cell');
+    if (!cell) { tip.classList.remove('show'); return; }
+    const months = parseInt(cell.dataset.months);
+    const skill = cell.dataset.skill;
+    const year = cell.dataset.year;
+    tip.innerHTML = `<strong>${skill}</strong> · ${year}<br>${months} month${months !== 1 ? 's' : ''}`;
+    tip.classList.add('show');
+    const rect = cell.getBoundingClientRect();
+    tip.style.left = (rect.left + rect.width / 2 - tip.offsetWidth / 2) + 'px';
+    tip.style.top = (rect.top - tip.offsetHeight - 6) + 'px';
+  });
+  table.addEventListener('mouseleave', () => tip.classList.remove('show'));
+
+})();
+</script>
+</body>
+</html>

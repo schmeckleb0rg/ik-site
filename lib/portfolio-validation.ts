@@ -62,6 +62,35 @@ export function validateEntry(
     errors.push("Company group name must be 100 characters or fewer.");
   }
 
+  // Validate subprojects
+  if (entry.subprojects?.length) {
+    const validSkillIds = new Set(settings.skills.map((s) => s.id));
+    entry.subprojects.forEach((sp, i) => {
+      if (!sp.title?.trim()) errors.push(`Subproject ${i + 1}: title is required.`);
+      if (sp.title && sp.title.length > 200) errors.push(`Subproject ${i + 1}: title must be 200 characters or fewer.`);
+      if (sp.skills?.length) {
+        const invalid = sp.skills.filter((id) => !validSkillIds.has(id));
+        if (invalid.length) errors.push(`Subproject ${i + 1}: unknown skill categories: ${invalid.join(", ")}.`);
+      }
+      if (sp.media?.length) {
+        sp.media.forEach((m, j) => {
+          if (m.type !== 'text' && m.src && !/^(https:\/\/|\/(?!\/))/.test(m.src)) {
+            errors.push(`Subproject ${i + 1}, media ${j + 1}: src must be a valid URL.`);
+          }
+        });
+      }
+    });
+  }
+
+  // Validate entry-level media
+  if (entry.media?.length) {
+    entry.media.forEach((m, j) => {
+      if (m.type !== 'text' && m.src && !/^(https:\/\/|\/(?!\/))/.test(m.src)) {
+        errors.push(`Media ${j + 1}: src must be a valid URL.`);
+      }
+    });
+  }
+
   return errors;
 }
 

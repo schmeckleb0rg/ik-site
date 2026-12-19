@@ -59,6 +59,8 @@ export function dbRowToEntry(row: DbEntry): PortfolioEntry {
     updatedAt: row.updated_at || 0,
     programs: (row.programs as EducationProgram[]) || [],
     companyGroup: row.company_group || undefined,
+    subprojects: Array.isArray(row.subprojects) ? row.subprojects : [],
+    media: Array.isArray(row.media) ? row.media : [],
   };
 }
 
@@ -93,6 +95,8 @@ export function entryToDbRow(
   if (entry.case !== undefined) row.case_data = entry.case;
   if (entry.programs !== undefined) row.programs = entry.programs;
   if (entry.companyGroup !== undefined) row.company_group = entry.companyGroup || null;
+  if (entry.subprojects !== undefined) row.subprojects = entry.subprojects || [];
+  if (entry.media !== undefined) row.media = entry.media || [];
   row.updated_at = Date.now();
   return row as Partial<DbEntry>;
 }

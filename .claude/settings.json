@@ -6,7 +6,8 @@
       "Read(//Users/iankorer/Desktop/David Car Site/app/\\(dashboard\\)/inventory/[id]/edit/**)",
       "Read(//Users/iankorer/Desktop/David Car Site/app/login/**)",
       "Read(//Users/iankorer/Desktop/David Car Site/app/**)",
-      "Read(//Users/iankorer/Desktop/David Car Site/**)"
+      "Read(//Users/iankorer/Desktop/David Car Site/**)",
+      "Bash(npx tsc --noEmit)"
     ],
     "additionalDirectories": [
       "/Users/iankorer/Desktop/David Car Site/components",

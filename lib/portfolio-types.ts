@@ -15,6 +15,27 @@ export interface LogoPlacement {
 
 export type LogoStyles = Partial<Record<"square" | "wide" | "vertical" | "banner", LogoPlacement>>;
 
+export interface MediaItem {
+  id: string;
+  type: 'image' | 'video' | 'file' | 'embed' | 'text';
+  src: string;
+  caption?: string;
+  thumbnail?: string;
+  mimeType?: string;
+}
+
+export interface Subproject {
+  id: string;
+  title: string;
+  description: string;
+  media: MediaItem[];
+  skills?: string[];
+  startMonth?: number;
+  startYear?: number;
+  endMonth?: number;
+  endYear?: number;
+}
+
 export interface EducationProgram {
   subSchool: string;
   majors: string[];
@@ -54,6 +75,9 @@ export interface PortfolioEntry {
   programs: EducationProgram[];
   // Group multiple roles at the same company
   companyGroup?: string;
+  // Subprojects and media
+  subprojects: Subproject[];
+  media: MediaItem[];
 }
 
 export interface EngagementType {
@@ -134,6 +158,8 @@ export interface DbEntry {
   updated_at: number;
   programs: EducationProgram[] | null;
   company_group: string | null;
+  subprojects: Subproject[] | null;
+  media: MediaItem[] | null;
 }
 
 export interface DbSettings {

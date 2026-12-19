@@ -1,8 +1,9 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import type { PortfolioEntry, PortfolioSettings, EducationProgram, LogoPlacement, LogoStyles } from "@/lib/portfolio-types";
+import type { PortfolioEntry, PortfolioSettings, EducationProgram, LogoPlacement, LogoStyles, Subproject, MediaItem } from "@/lib/portfolio-types";
 import ImageUploader from "./ImageUploader";
+import MediaEditor from "./MediaEditor";
 import DeleteButton from "./DeleteButton";
 import LocationSearch from "./LocationSearch";
 
@@ -60,7 +61,7 @@ export default function EntryForm({ entry: initial, settings, isNew, onSave, onD
   const [entry, setEntry] = useState({ ...initial });
   const [saving, setSaving] = useState(false);
   const [errors, setErrors] = useState<string[]>([]);
-  const [section, setSection] = useState<"basics" | "skills" | "story" | "logo" | "case">("basics");
+  const [section, setSection] = useState<"basics" | "skills" | "story" | "logo" | "case" | "subprojects">("basics");
   const [newSkillName, setNewSkillName] = useState("");
   const [addingSkill, setAddingSkill] = useState(false);
   const [companyMatch, setCompanyMatch] = useState<(Partial<PortfolioEntry> & { id: string }) | null>(null);
@@ -111,6 +112,7 @@ export default function EntryForm({ entry: initial, settings, isNew, onSave, onD
     { key: "story", label: "Story" },
     { key: "logo", label: "Logo & Layout" },
     { key: "case", label: "Case Study" },
+    { key: "subprojects", label: "Subprojects" },
   ] as const;
 
   // ── Education programs (subschool → majors/minors) ──
@@ -165,6 +167,21 @@ export default function EntryForm({ entry: initial, settings, isNew, onSave, onD
     const updated = [...programs];
     updated[progIdx] = { ...updated[progIdx], image: url };
     set("programs", updated);
+  }
+
+  // ── Subprojects ──
+  const subprojects: Subproject[] = entry.subprojects || [];
+
+  function addSubproject() {
+    set("subprojects", [...subprojects, { id: crypto.randomUUID(), title: "", description: "", media: [] }]);
+  }
+  function removeSubproject(i: number) {
+    set("subprojects", subprojects.filter((_, idx) => idx !== i));
+  }
+  function updateSubproject(i: number, patch: Partial<Subproject>) {
+    const updated = [...subprojects];
+    updated[i] = { ...updated[i], ...patch };
+    set("subprojects", updated);
   }
 
   const cardStyle: React.CSSProperties = {
@@ -850,6 +867,233 @@ export default function EntryForm({ entry: initial, settings, isNew, onSave, onD
             folder="cases"
             label="Hero Image"
           />
+
+          {/* Gallery */}
+          <div>
+            <label style={labelStyle}>Gallery Images</label>
+            {(entry.case?.gallery || []).map((item, i) => (
+              <div key={i} style={{ display: "flex", gap: 8, alignItems: "flex-start", marginBottom: 8 }}>
+                <div style={{ flex: 1 }}>
+                  <ImageUploader
+                    value={item.src}
+                    onChange={(url) => {
+                      const gallery = [...(entry.case?.gallery || [])];
+                      gallery[i] = { ...gallery[i], src: url };
+                      set("case", { ...(entry.case || { overview: "", challenge: "", approach: "", outcome: "", hero: "", gallery: [] }), gallery });
+                    }}
+                    folder="gallery"
+                    maxWidth={1200}
+                    label={`Image ${i + 1}`}
+                  />
+                </div>
+                <input
+                  style={{ ...inputStyle, flex: 1, marginTop: 20 }}
+                  value={item.caption || ""}
+                  placeholder="Caption"
+                  onChange={(e) => {
+                    const gallery = [...(entry.case?.gallery || [])];
+                    gallery[i] = { ...gallery[i], caption: e.target.value };
+                    set("case", { ...(entry.case || { overview: "", challenge: "", approach: "", outcome: "", hero: "", gallery: [] }), gallery });
+                  }}
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    const gallery = (entry.case?.gallery || []).filter((_, idx) => idx !== i);
+                    set("case", { ...(entry.case || { overview: "", challenge: "", approach: "", outcome: "", hero: "", gallery: [] }), gallery });
+                  }}
+                  style={{ padding: "4px 10px", fontSize: 14, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 6, color: "#f87171", cursor: "pointer", marginTop: 20 }}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+            <button
+              type="button"
+              onClick={() => {
+                const gallery = [...(entry.case?.gallery || []), { src: "", caption: "" }];
+                set("case", { ...(entry.case || { overview: "", challenge: "", approach: "", outcome: "", hero: "", gallery: [] }), gallery });
+              }}
+              style={{ padding: "6px 14px", fontSize: 13, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 6, color: "#fff", cursor: "pointer" }}
+            >
+              + Add Gallery Image
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* ── Subprojects tab ── */}
+      {section === "subprojects" && (
+        <div style={{ display: "flex", flexDirection: "column", gap: 14 }}>
+          <p style={{ fontSize: 13, color: "rgba(255,255,255,0.5)", margin: 0 }}>
+            Add projects, phases, or deliverables within this entry. Each subproject can have its own title, description, date range, skills, and media.
+          </p>
+
+          {subprojects.map((sp, i) => (
+            <div
+              key={sp.id || i}
+              style={{
+                background: "rgba(255,255,255,0.03)",
+                border: "1px solid rgba(255,255,255,0.1)",
+                borderRadius: 10,
+                padding: 14,
+                display: "flex",
+                flexDirection: "column",
+                gap: 10,
+              }}
+            >
+              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <span style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+                  Subproject {i + 1}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => removeSubproject(i)}
+                  style={{ padding: "4px 10px", fontSize: 12, background: "rgba(255,255,255,0.08)", border: "1px solid rgba(255,255,255,0.15)", borderRadius: 6, color: "#f87171", cursor: "pointer" }}
+                >
+                  Remove
+                </button>
+              </div>
+
+              <div>
+                <label style={labelStyle}>Title</label>
+                <input
+                  style={inputStyle}
+                  value={sp.title}
+                  placeholder="Project name..."
+                  onChange={(e) => updateSubproject(i, { title: e.target.value })}
+                />
+              </div>
+
+              <div>
+                <label style={labelStyle}>Description</label>
+                <textarea
+                  style={{ ...inputStyle, minHeight: 60, resize: "vertical" }}
+                  value={sp.description}
+                  placeholder="What was this project about?"
+                  onChange={(e) => updateSubproject(i, { description: e.target.value })}
+                />
+              </div>
+
+              {/* Date range (optional) */}
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr 1fr", gap: 8 }}>
+                <div>
+                  <label style={labelStyle}>Start Month</label>
+                  <select
+                    style={{ ...inputStyle, background: "#1a2035", fontSize: 13 }}
+                    value={sp.startMonth || ""}
+                    onChange={(e) => updateSubproject(i, { startMonth: e.target.value ? Number(e.target.value) : undefined })}
+                  >
+                    <option value="">—</option>
+                    {MONTHS.map((m, mi) => <option key={mi} value={mi + 1}>{m}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label style={labelStyle}>Start Year</label>
+                  <input
+                    style={{ ...inputStyle, fontSize: 13 }}
+                    type="number"
+                    value={sp.startYear || ""}
+                    placeholder="Year"
+                    onChange={(e) => updateSubproject(i, { startYear: e.target.value ? Number(e.target.value) : undefined })}
+                  />
+                </div>
+                <div>
+                  <label style={labelStyle}>End Month</label>
+                  <select
+                    style={{ ...inputStyle, background: "#1a2035", fontSize: 13 }}
+                    value={sp.endMonth || ""}
+                    onChange={(e) => updateSubproject(i, { endMonth: e.target.value ? Number(e.target.value) : undefined })}
+                  >
+                    <option value="">—</option>
+                    {MONTHS.map((m, mi) => <option key={mi} value={mi + 1}>{m}</option>)}
+                  </select>
+                </div>
+                <div>
+                  <label style={labelStyle}>End Year</label>
+                  <input
+                    style={{ ...inputStyle, fontSize: 13 }}
+                    type="number"
+                    value={sp.endYear || ""}
+                    placeholder="Year"
+                    onChange={(e) => updateSubproject(i, { endYear: e.target.value ? Number(e.target.value) : undefined })}
+                  />
+                </div>
+              </div>
+
+              {/* Skills subset */}
+              <div>
+                <label style={labelStyle}>Skills</label>
+                <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+                  {settings.skills.map((s) => {
+                    const active = (sp.skills || []).includes(s.id);
+                    return (
+                      <button
+                        key={s.id}
+                        type="button"
+                        onClick={() => {
+                          const skills = active
+                            ? (sp.skills || []).filter((id) => id !== s.id)
+                            : [...(sp.skills || []), s.id];
+                          updateSubproject(i, { skills });
+                        }}
+                        style={{
+                          padding: "4px 10px",
+                          fontSize: 12,
+                          borderRadius: 6,
+                          border: `1.5px solid ${active ? s.color : "rgba(255,255,255,0.15)"}`,
+                          background: active ? s.color + "22" : "transparent",
+                          color: active ? "#fff" : "rgba(255,255,255,0.5)",
+                          cursor: "pointer",
+                        }}
+                      >
+                        {s.name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Media */}
+              <div>
+                <label style={labelStyle}>Media</label>
+                <MediaEditor
+                  items={sp.media || []}
+                  onChange={(media) => updateSubproject(i, { media })}
+                  folder={`subprojects/${sp.id || i}`}
+                />
+              </div>
+            </div>
+          ))}
+
+          <button
+            type="button"
+            onClick={addSubproject}
+            style={{
+              padding: "10px 18px",
+              fontSize: 14,
+              background: "rgba(255,255,255,0.08)",
+              border: "1px dashed rgba(255,255,255,0.2)",
+              borderRadius: 10,
+              color: "#fff",
+              cursor: "pointer",
+            }}
+          >
+            + Add Subproject
+          </button>
+
+          {/* Entry-level media */}
+          <div style={{ marginTop: 16, paddingTop: 16, borderTop: "1px solid rgba(255,255,255,0.08)" }}>
+            <label style={{ ...labelStyle, fontSize: 14, color: "rgba(255,255,255,0.7)", marginBottom: 8 }}>Entry-Level Media</label>
+            <p style={{ fontSize: 12, color: "rgba(255,255,255,0.4)", margin: "0 0 8px" }}>
+              Media attached to the entry as a whole (not tied to a specific subproject).
+            </p>
+            <MediaEditor
+              items={entry.media || []}
+              onChange={(media) => set("media", media)}
+              folder="entries"
+            />
+          </div>
         </div>
       )}
 
