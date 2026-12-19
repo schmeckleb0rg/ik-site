@@ -29,18 +29,13 @@
   :focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
   [hidden]{ display:none !important; }
   .loading{ font-family:var(--font-ui); color:var(--muted); padding:60px 0; text-align:center; font-size:14px; flex:1 1 auto; }
-  /* ===== Win98 Boot Screen ===== */
-  .boot-screen{ position:fixed; inset:0; z-index:9999; background:#008080; display:flex; align-items:center; justify-content:center; transition:opacity .35s ease; }
+  /* ===== Loading Screen ===== */
+  .boot-screen{ position:fixed; inset:0; z-index:9999; background:var(--page); display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity .4s ease; }
   .boot-screen.fade-out{ opacity:0; pointer-events:none; }
-  .boot-window{ width:420px; max-width:92vw; background:#c0c0c0; border:2px solid; border-color:#fff #808080 #808080 #fff; box-shadow:1px 1px 0 #000; font-family:Tahoma,'MS Sans Serif',Arial,sans-serif; }
-  .boot-titlebar{ background:linear-gradient(90deg,#000080,#1084d0); color:#fff; font-size:12px; font-weight:700; padding:3px 4px; display:flex; justify-content:space-between; align-items:center; user-select:none; }
-  .boot-btn{ width:16px; height:14px; background:#c0c0c0; border:2px solid; border-color:#fff #808080 #808080 #fff; font-size:9px; line-height:10px; text-align:center; color:#000; cursor:default; display:flex; align-items:center; justify-content:center; }
-  .boot-body{ padding:20px 24px 22px; text-align:center; }
-  .boot-icon{ font-size:40px; margin-bottom:10px; }
-  .boot-text{ font-size:14px; color:#000; margin:0 0 16px; font-weight:700; }
-  .boot-progress-track{ height:20px; background:#fff; border:2px solid; border-color:#808080 #fff #fff #808080; padding:2px; }
-  .boot-progress-bar{ height:100%; width:0%; background:repeating-linear-gradient(90deg,#000080 0px,#000080 10px,transparent 10px,transparent 12px); transition:width .3s ease; }
-  .boot-status{ font-size:11px; color:#444; margin:10px 0 0; min-height:16px; }
+  .boot-name{ font-family:var(--font-display); font-size:clamp(28px,5vw,42px); font-weight:500; color:var(--ink); margin:0 0 24px; letter-spacing:.02em; }
+  .boot-bar-track{ width:200px; height:2px; background:var(--line); border-radius:1px; overflow:hidden; }
+  .boot-bar-fill{ height:100%; width:0%; background:var(--accent); transition:width .3s ease; }
+  .boot-status{ font:12px var(--font-ui); color:var(--muted); margin:14px 0 0; min-height:16px; transition:opacity .15s ease; }
 
   .page{ max-width:none; margin:0; height:100%; padding:0; display:flex; flex-direction:column; overflow:hidden; }
   .shell{ display:contents; }
@@ -179,13 +174,12 @@
   .row-sep{ stroke:#ececE6; stroke-width:1; }
   .yaxis-label{ font-family:var(--font-ui); font-size:9.5px; fill:var(--muted); }
   .xhair{ fill:rgba(43,89,89,.09); pointer-events:none; }
-  .gantt-row{ cursor:pointer; outline:none; transition:opacity .15s ease, transform .18s cubic-bezier(.22,.68,.36,1); contain:layout style; transform-origin:center; }
-  .gantt-row:hover{ transform:scaleY(1.25); z-index:1; }
-  .gantt-row .row-bg{ fill:transparent; stroke:transparent; }
+  .gantt-row{ cursor:pointer; outline:none; transition:opacity .15s ease; }
+  .gantt-row .row-bg{ fill:transparent; stroke:transparent; transition:fill .15s ease; }
   .gantt-row:hover .row-bg{ fill:rgba(43,89,89,.06); }
   .gantt-row.is-featured .row-bg{ fill:rgba(43,89,89,.10); stroke:var(--accent); stroke-width:1.2; }
   .gantt-row:focus-visible .row-bg{ stroke:var(--accent); stroke-width:1.5; }
-  .gantt-row .face{ stroke:rgba(0,0,0,.2); stroke-width:.75; transition:filter .15s ease; transform-box:fill-box; transform-origin:0 50%; }
+  .gantt-row .face{ stroke:rgba(0,0,0,.2); stroke-width:.75; transition:filter .15s ease; }
   .gantt-row:hover .face, .gantt-row.is-featured .face{ filter:brightness(1.1); }
   .bar-text{ font-family:var(--font-ui); font-size:9.5px; font-weight:500; pointer-events:none; }
   .skill-dot{ cursor:pointer; }
@@ -213,6 +207,26 @@
   .cum-total{ font-family:var(--font-ui); font-size:11.5px; color:var(--muted); min-width:44px; text-align:right; }
   .cum-note{ font-size:11px; color:var(--muted); margin:8px 0 0; }
   .nm-short{ display:none; }
+  /* ---------- skills chart toggle ---------- */
+  .skills-toggle{ display:flex; gap:0; margin:0 0 6px; position:relative; }
+  .skills-toggle button{ background:none; border:none; font:500 12px var(--font-ui); color:var(--muted); padding:4px 10px 6px; cursor:pointer; position:relative; transition:color .15s; }
+  .skills-toggle button.active{ color:var(--ink); font-weight:600; }
+  .skills-toggle .stog-line{ position:absolute; bottom:0; height:2px; background:var(--accent); transition:left .25s cubic-bezier(.22,.68,.36,1), width .25s cubic-bezier(.22,.68,.36,1); }
+  /* ---------- heatmap ---------- */
+  .heatmap-box{ overflow-x:auto; }
+  .heatmap-box table{ border-collapse:separate; border-spacing:2px; width:max-content; }
+  .heatmap-box th{ font-size:11px; font-weight:600; color:var(--muted); padding:4px 6px; white-space:nowrap; }
+  .heatmap-box th.hm-year{ text-align:center; min-width:34px; font-variant-numeric:tabular-nums; }
+  .heatmap-box th.hm-skill{ text-align:right; padding-right:10px; font-size:12px; font-weight:500; color:var(--ink); max-width:140px; overflow:hidden; text-overflow:ellipsis; }
+  .heatmap-box td.hm-cell{ width:34px; height:24px; border-radius:3px; cursor:default; position:relative; transition:transform .12s ease, box-shadow .12s ease; }
+  .heatmap-box td.hm-cell.has-data:hover{ transform:scale(1.15); z-index:2; box-shadow:0 2px 8px rgba(0,0,0,.15); }
+  .heatmap-box td.hm-cell.empty{ background:var(--divider); opacity:.35; }
+  .hm-total{ font-size:10px; font-weight:600; text-align:center; color:var(--muted); padding:4px 2px 0; font-variant-numeric:tabular-nums; }
+  .hm-active-label{ text-align:right; padding-right:10px; font-size:10px; font-weight:600; color:var(--accent); letter-spacing:.5px; text-transform:uppercase; }
+  .hm-dot{ display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:5px; vertical-align:middle; }
+  .hm-tooltip{ position:fixed; background:var(--ink); color:#fff; font:12px var(--font-ui); padding:6px 10px; border-radius:6px; pointer-events:none; z-index:100; opacity:0; transition:opacity .12s; white-space:nowrap; }
+  .hm-tooltip.show{ opacity:1; }
+  .hm-tooltip strong{ font-weight:600; }
 
   /* ---------- The Work (bottom dock always) ---------- */
   .work{ position:relative; top:auto; flex:0 0 auto; height:auto; max-height:none; display:flex; flex-direction:column; background:rgba(255,255,255,.94); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px); border:none; border-top:1px solid rgba(0,0,0,.1); min-height:0; box-shadow:0 -4px 24px rgba(0,0,0,.10), 0 -1px 6px rgba(0,0,0,.04); z-index:20; transition:height .38s cubic-bezier(.22,.68,.36,1); border-radius:16px 16px 0 0; }
@@ -486,17 +500,11 @@
     <a class="brand" href="#work" id="brand">Ian Korer</a>
   </nav>
 
-  <!-- Win98 Boot Screen -->
+  <!-- Loading Screen -->
   <div class="boot-screen" id="boot-screen">
-    <div class="boot-window">
-      <div class="boot-titlebar"><span>IanKorer.exe</span><span class="boot-btn">×</span></div>
-      <div class="boot-body">
-        <div class="boot-icon">💼</div>
-        <p class="boot-text">Loading portfolio...</p>
-        <div class="boot-progress-track"><div class="boot-progress-bar" id="boot-bar"></div></div>
-        <p class="boot-status" id="boot-status">Initializing...</p>
-      </div>
-    </div>
+    <p class="boot-name">Ian Korer</p>
+    <div class="boot-bar-track"><div class="boot-bar-fill" id="boot-bar"></div></div>
+    <p class="boot-status" id="boot-status"></p>
   </div>
 
   <div class="shell" id="shell" hidden>
@@ -563,11 +571,18 @@
               <div class="chart-inner">
                 <svg class="chart" id="gantt-svg" role="group" aria-label="Timeline of roles"></svg>
                 <div class="divider-bar" aria-hidden="true"></div>
-                <svg class="chart" id="cumulative-svg" role="img" aria-label="Cumulative experience by category"></svg>
+                <div class="skills-toggle" id="skills-toggle">
+                  <button type="button" class="active" data-smode="heatmap">Heatmap</button>
+                  <button type="button" data-smode="lines">Lines</button>
+                  <span class="stog-line"></span>
+                </div>
+                <div id="skills-heatmap" class="heatmap-box"></div>
+                <svg class="chart" id="cumulative-svg" role="img" aria-label="Cumulative experience by category" style="display:none"></svg>
               </div>
-              <p class="cum-note ui">Lines show cumulative years actively engaged in each category, with a dot where it was first used. Hover a role to see what it added to each line. Click a line or category to filter. Totals reflect the current filters.</p>
+              <p class="cum-note ui" id="skills-note">Intensity shows months of active engagement per skill per year. Click a category to filter. Totals reflect the current filters.</p>
             </div>
           </div>
+          <div class="hm-tooltip" id="hm-tooltip"></div>
         </div>
       </section>
 
@@ -645,18 +660,38 @@ const reducedMotion = () => mq('(prefers-reduced-motion: reduce)');
 /* ============================================================
    BOOT SCREEN
    ============================================================ */
-let bootDismissed=false;
+let bootDismissed=false, bootStart=Date.now();
+const BOOT_SKILLS=['Strategy','Operations','Finance','Marketing','Technology','Analytics','Legal','Design','Management','Leadership','Product','Engineering','Research','Consulting','Development'];
+let bootSkillIdx=0, bootSkillTimer=null;
 function updateBoot(text, pct){
   const bar=$('#boot-bar'), status=$('#boot-status');
-  if(bar) bar.style.width=Math.min(100,pct)+'%';
+  if(bar && pct!=null) bar.style.width=Math.min(100,pct)+'%';
   if(status) status.textContent=text;
 }
+function cycleBootSkills(){
+  if(bootDismissed) return;
+  const names=bootSkillsFromData||BOOT_SKILLS;
+  updateBoot(names[bootSkillIdx % names.length], null);
+  bootSkillIdx++;
+  bootSkillTimer=setTimeout(cycleBootSkills, 220);
+}
+let bootSkillsFromData=null;
 function dismissBootScreen(){
   if(bootDismissed) return; bootDismissed=true;
+  if(bootSkillTimer) clearTimeout(bootSkillTimer);
   const bs=$('#boot-screen');
   if(!bs) return;
-  updateBoot('Ready!',100);
-  setTimeout(()=>{ bs.classList.add('fade-out'); setTimeout(()=>bs.remove(),400); },200);
+  const elapsed=Date.now()-bootStart;
+  const remaining=Math.max(0, 2000-elapsed);
+  setTimeout(()=>{
+    const bar=$('#boot-bar');
+    if(bar){ bar.style.transition='width .15s ease'; }
+    updateBoot('', 100);
+    setTimeout(()=>{
+      bs.classList.add('fade-out');
+      setTimeout(()=>bs.remove(), 450);
+    }, 180);
+  }, remaining);
 }
 
 /* ============================================================
@@ -793,15 +828,17 @@ function setBounds(){
    ============================================================ */
 async function loadData(){
   let data={ settings:null, entries:[] };
-  updateBoot('Connecting to database...',10);
+  cycleBootSkills();
   try{
     const r = await fetch('/api/portfolio');
-    updateBoot('Loading entries...',40);
     if(r.ok) data = await r.json();
   }catch(err){ console.error('Failed to load portfolio data:', err); }
-  updateBoot('Processing data...',60);
   RAW=Array.isArray(data.entries)?data.entries:[]; SETTINGS_RAW=data.settings||null;
-  updateBoot('Rendering charts...',80);
+  /* Use real skill names (excluding 'ai') for boot cycling */
+  if(data.settings?.skills?.length){
+    bootSkillsFromData=data.settings.skills.filter(s=>s.id!=='ai'&&s.name.toLowerCase()!=='ai').map(s=>s.name);
+    if(!bootSkillsFromData.length) bootSkillsFromData=null;
+  }
   Store.ready=true; recompute();
 }
 
@@ -973,7 +1010,7 @@ function applyView(s,e){
   s=Math.max(MIN,Math.min(s,MAX)); e=Math.max(s,Math.min(e,MAX));
   if(s===viewStart&&e===viewEnd) return;
   viewStart=s; viewEnd=e; viewAll=(s===MIN&&e===MAX);
-  updateNav(); renderPresets(); renderGantt(false); renderCumulative(false); renderCumLegend(); applyCatClasses(); lastRoYear='__'; updateYearUI(true); syncMarks();
+  updateNav(); renderPresets(); renderGantt(false); if(skillsMode==='lines') renderCumulative(false); else renderHeatmap(); renderCumLegend(); applyCatClasses(); lastRoYear='__'; updateYearUI(true); syncMarks();
 }
 function setView(s,e){ applyView(s,e); }
 function renderNavBars(){
@@ -1073,7 +1110,9 @@ function renderHome(animate){
   const nf=FILTERS.filter(d=>filters[d.key]).length+(filters.skill?1:0);
   $('#filters-badge').hidden=!nf; $('#filters-badge').textContent=nf; $('#ff-count').textContent=plural(shown.length,'project');
   renderProfile(); renderChips(); renderLegend(); renderMixBar(); renderNavBars(); updateNav(); renderPresets();
-  renderGantt(animate); renderCumulative(animate); renderCumLegend(); applyCatClasses();
+  renderGantt(animate);
+  if(skillsMode==='lines') renderCumulative(animate); else renderHeatmap();
+  renderCumLegend(); applyCatClasses(); updateSkillsTogLine();
   lastRoYear='__'; updateYearUI(true); syncMarks();
 }
 function renderLegend(){
@@ -1358,6 +1397,129 @@ function setHoverSkill(id){
 function applyCatClasses(){
   $$('#cumulative-svg .cum-series').forEach(el=>{ el.classList.toggle('dim',!!filters.skill&&el.dataset.cat!==filters.skill); el.classList.toggle('active-filter',!!filters.skill&&el.dataset.cat===filters.skill); });
   $$('#cum-legend .cum-legend-item').forEach(el=>{ el.classList.toggle('dim',!!filters.skill&&el.dataset.cat!==filters.skill); el.classList.toggle('active-filter',!!filters.skill&&el.dataset.cat===filters.skill); });
+}
+
+/* ---------- Skills chart mode toggle (heatmap / lines) ---------- */
+let skillsMode='heatmap';
+function updateSkillsTogLine(){
+  const wrap=$('#skills-toggle'); if(!wrap) return;
+  const active=wrap.querySelector('.active'); const line=wrap.querySelector('.stog-line');
+  if(!active||!line) return;
+  line.style.left=active.offsetLeft+'px'; line.style.width=active.offsetWidth+'px';
+}
+$('#skills-toggle').addEventListener('click',ev=>{
+  const btn=ev.target.closest('button'); if(!btn||btn.dataset.smode===skillsMode) return;
+  skillsMode=btn.dataset.smode;
+  $$('#skills-toggle button').forEach(b=>b.classList.toggle('active',b.dataset.smode===skillsMode));
+  updateSkillsTogLine();
+  $('#cumulative-svg').style.display=skillsMode==='lines'?'':'none';
+  $('#skills-heatmap').style.display=skillsMode==='heatmap'?'':'none';
+  $('#skills-note').textContent=skillsMode==='heatmap'
+    ?'Intensity shows months of active engagement per skill per year. Click a category to filter. Totals reflect the current filters.'
+    :'Lines show cumulative years actively engaged in each category, with a dot where it was first used. Hover a role to see what it added to each line. Click a line or category to filter. Totals reflect the current filters.';
+  if(skillsMode==='lines'){ renderCumulative(true); }
+  else{ renderHeatmap(); }
+});
+requestAnimationFrame(updateSkillsTogLine);
+
+/* ---------- Heatmap renderer ---------- */
+function hexToRgb(hex){
+  hex=hex.replace('#','');
+  if(hex.length===3) hex=hex[0]+hex[0]+hex[1]+hex[1]+hex[2]+hex[2];
+  const n=parseInt(hex,16);
+  return [(n>>16)&255,(n>>8)&255,n&255];
+}
+function computeHeatmapData(){
+  const skills=SETTINGS.skills, map=new Map();
+  skills.forEach(s=>{ const ym=new Map(); for(let y=viewStart;y<=viewEnd;y++) ym.set(y,0); map.set(s.id,ym); });
+  shown.forEach(e=>{
+    const ey=e.ongoing?viewEnd:e.endYear, em=e.ongoing?12:e.endMonth;
+    e.skills.forEach(sid=>{
+      const ym=map.get(sid); if(!ym) return;
+      for(let y=Math.max(e.startYear,viewStart);y<=Math.min(ey,viewEnd);y++){
+        const ms=(y===e.startYear)?e.startMonth:1, me=(y===ey)?em:12;
+        ym.set(y, Math.min(12, (ym.get(y)||0) + Math.max(0,me-ms+1)));
+      }
+    });
+  });
+  return map;
+}
+function renderHeatmap(){
+  const box=$('#skills-heatmap'); if(!box) return; box.innerHTML='';
+  const tip=$('#hm-tooltip');
+  const years=[]; for(let y=viewStart;y<=viewEnd;y++) years.push(y);
+  const hm=computeHeatmapData();
+
+  const table=document.createElement('table');
+  const thead=document.createElement('thead');
+  const hr=document.createElement('tr');
+  hr.innerHTML='<th></th>'+years.map(y=>`<th class="hm-year">${yearLabel(y)}</th>`).join('')+'<th class="hm-year" style="color:var(--accent)">Total</th>';
+  thead.appendChild(hr); table.appendChild(thead);
+
+  const tbody=document.createElement('tbody');
+  /* Sort skills by total months descending */
+  const sorted=[...lastSeries].sort((a,b)=>b.total-a.total||a.name.localeCompare(b.name));
+
+  sorted.forEach(s=>{
+    const ym=hm.get(s.id); if(!ym) return;
+    const row=document.createElement('tr');
+    const th=document.createElement('th'); th.className='hm-skill';
+    th.innerHTML=`<span class="hm-dot" style="background:${s.color}"></span>${esc(s.name)}`;
+    th.style.cursor='pointer';
+    th.addEventListener('click',()=>toggleSkill(s.id));
+    if(filters.skill&&filters.skill!==s.id) th.style.opacity='.3';
+    if(filters.skill===s.id) th.style.fontWeight='600';
+    row.appendChild(th);
+
+    years.forEach(y=>{
+      const months=ym.get(y)||0;
+      const td=document.createElement('td');
+      td.className='hm-cell'+(months>0?' has-data':' empty');
+      if(months>0){
+        const [r,g,b]=hexToRgb(s.color);
+        td.style.background=`rgba(${r},${g},${b},${(.15+months/12*.85).toFixed(2)})`;
+      }
+      td.dataset.skill=s.name; td.dataset.year=y; td.dataset.months=months; td.dataset.color=s.color; td.dataset.cat=s.id;
+      if(filters.skill&&filters.skill!==s.id) td.style.opacity='.25';
+      td.addEventListener('click',()=>toggleSkill(s.id));
+      row.appendChild(td);
+    });
+
+    /* Total */
+    const totalTd=document.createElement('td'); totalTd.className='hm-total';
+    const totalYrs=(s.total/1); // s.total is already in years from computeSeries
+    totalTd.textContent=s.total>0?s.total+'y':'\u2014';
+    if(filters.skill&&filters.skill!==s.id) totalTd.style.opacity='.3';
+    row.appendChild(totalTd);
+    tbody.appendChild(row);
+  });
+
+  /* Active skills summary row */
+  const sr=document.createElement('tr');
+  const sth=document.createElement('th'); sth.className='hm-active-label'; sth.textContent='Active Skills'; sr.appendChild(sth);
+  years.forEach(y=>{
+    let ct=0; sorted.forEach(s=>{ const ym=hm.get(s.id); if((ym.get(y)||0)>0) ct++; });
+    const td=document.createElement('td'); td.className='hm-total'; td.textContent=ct||'\u2014'; sr.appendChild(td);
+  });
+  const gt=document.createElement('td'); gt.className='hm-total'; gt.style.color='var(--accent)'; gt.style.fontWeight='700';
+  const grand=sorted.reduce((sum,s)=>sum+s.total,0);
+  gt.textContent=grand>0?grand+'y':'\u2014'; sr.appendChild(gt);
+  tbody.appendChild(sr);
+
+  table.appendChild(tbody); box.appendChild(table);
+
+  /* Tooltip — only on cells with data */
+  table.addEventListener('mousemove',ev=>{
+    const cell=ev.target.closest('td.hm-cell.has-data');
+    if(!cell){ tip.classList.remove('show'); return; }
+    const months=parseInt(cell.dataset.months);
+    tip.innerHTML=`<strong>${cell.dataset.skill}</strong> \u00B7 ${cell.dataset.year}<br>${months} month${months!==1?'s':''}`;
+    tip.classList.add('show');
+    const rect=cell.getBoundingClientRect();
+    tip.style.left=(rect.left+rect.width/2-tip.offsetWidth/2)+'px';
+    tip.style.top=(rect.top-tip.offsetHeight-6)+'px';
+  });
+  table.addEventListener('mouseleave',()=>tip.classList.remove('show'));
 }
 
 /* ============================================================
@@ -1778,7 +1940,7 @@ function onResize(){
     syncScrim();
     if(currentView!=='home'||!Store.ready) return;
     const old=CHART_W+':'+G.stacked; measureLayout();
-    if(CHART_W+':'+G.stacked!==old){ renderGantt(false); renderCumulative(false); updateYearUI(true); syncMarks(); }
+    if(CHART_W+':'+G.stacked!==old){ renderGantt(false); if(skillsMode==='lines') renderCumulative(false); else renderHeatmap(); updateYearUI(true); syncMarks(); }
   },90);
 }
 window.addEventListener('resize',onResize);
@@ -1787,7 +1949,14 @@ if(window.ResizeObserver) new ResizeObserver(onResize).observe($('#view-home .fr
 /* ============================================================
    BOOT
    ============================================================ */
-(function boot(){ updateBoot('Initializing...',5); route(); loadData().then(()=>{ updateBoot('Almost there...',95); route(); }); })();
+(function boot(){
+  bootStart=Date.now();
+  /* Animate progress bar smoothly over 2s */
+  const bar=$('#boot-bar');
+  if(bar){ bar.style.transition='width 2s linear'; requestAnimationFrame(()=>{ bar.style.width='90%'; }); }
+  route();
+  loadData().then(()=>{ route(); });
+})();
 </script>
 </body>
 </html>
